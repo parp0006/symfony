@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="464bb54e-785a-4ce0-be6d-862b5b4ec2d4" name="Changes" comment="chore: install twig-cs-fixer">
+    <list default="true" id="464bb54e-785a-4ce0-be6d-862b5b4ec2d4" name="Changes" comment="chore: add composer scripts for qa and update documentation">
+      <change afterPath="$PROJECT_DIR$/grumphp.yml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/composer.json" beforeDir="false" afterPath="$PROJECT_DIR$/composer.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/composer.lock" beforeDir="false" afterPath="$PROJECT_DIR$/composer.lock" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -233,7 +234,7 @@
       <updated>1788781055037</updated>
       <workItem from="1788781057598" duration="1535000" />
       <workItem from="1788782859781" duration="6041000" />
-      <workItem from="1788789331894" duration="1303000" />
+      <workItem from="1788789331894" duration="2203000" />
     </task>
     <task id="LOCAL-00001" summary="second commit">
       <option name="closed" value="true" />
@@ -339,7 +340,15 @@
       <option name="project" value="LOCAL" />
       <updated>1788790349721</updated>
     </task>
-    <option name="localTasksCounter" value="14" />
+    <task id="LOCAL-00014" summary="chore: add composer scripts for qa and update documentation">
+      <option name="closed" value="true" />
+      <created>1788790655263</created>
+      <option name="number" value="00014" />
+      <option name="presentableId" value="LOCAL-00014" />
+      <option name="project" value="LOCAL" />
+      <updated>1788790655263</updated>
+    </task>
+    <option name="localTasksCounter" value="15" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -360,6 +369,7 @@
     <MESSAGE value="chore: setup php-cs-fixer and update php version requirement" />
     <MESSAGE value="chore: setup phpstan with symfony and doctrine extensions" />
     <MESSAGE value="chore: install twig-cs-fixer" />
-    <option name="LAST_COMMIT_MESSAGE" value="chore: install twig-cs-fixer" />
+    <MESSAGE value="chore: add composer scripts for qa and update documentation" />
+    <option name="LAST_COMMIT_MESSAGE" value="chore: add composer scripts for qa and update documentation" />
   </component>
 </project>

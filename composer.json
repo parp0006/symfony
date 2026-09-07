@@ -1,4 +1,14 @@
 {
+    "name": "orellana-parpette/symfony-for-sale",
+    "description": "we'll see",
+    "authors": [
+        {
+            "name": "ORELLANA Louis"
+        },
+        {
+            "name": "PARPETTE Mathis"
+        }
+    ],
     "type": "project",
     "license": "proprietary",
     "minimum-stability": "stable",
@@ -47,6 +57,7 @@
     "config": {
         "allow-plugins": {
             "php-http/discovery": true,
+            "phpro/grumphp": true,
             "symfony/flex": true,
             "symfony/runtime": true
         },
@@ -128,6 +139,7 @@
     },
     "require-dev": {
         "friendsofphp/php-cs-fixer": "^3.95",
+        "phpro/grumphp": "^2.23",
         "phpstan/phpstan": "^2.2",
         "phpstan/phpstan-doctrine": "^2.0",
         "phpstan/phpstan-symfony": "^2.0",
