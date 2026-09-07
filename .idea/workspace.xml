@@ -1,7 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="464bb54e-785a-4ce0-be6d-862b5b4ec2d4" name="Changes" comment="chore: install grumphp as dev dependency" />
+    <list default="true" id="464bb54e-785a-4ce0-be6d-862b5b4ec2d4" name="Changes" comment="chore: initial commit">
+      <change afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -206,6 +209,7 @@
     "RunOnceActivity.git.unshallow": "true",
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
     "codeWithMe.voiceChat.enabledByDefault": "false",
+    "git-widget-placeholder": "main",
     "last_opened_file_path": "/working/parp0006/MR515/symfony-for-sale/phpstan.dist.neon",
     "nodejs_package_manager_path": "npm",
     "settings.editor.selected.configurable": "settings.php.quality.tools.phpstan",
@@ -228,6 +232,7 @@
       <updated>1788781055037</updated>
       <workItem from="1788781057598" duration="1535000" />
       <workItem from="1788782859781" duration="6041000" />
+      <workItem from="1788789331894" duration="379000" />
     </task>
     <task id="LOCAL-00001" summary="second commit">
       <option name="closed" value="true" />
@@ -277,7 +282,31 @@
       <option name="project" value="LOCAL" />
       <updated>1788787985236</updated>
     </task>
-    <option name="localTasksCounter" value="7" />
+    <task id="LOCAL-00007" summary="chore: initial commit">
+      <option name="closed" value="true" />
+      <created>1788789424042</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1788789424042</updated>
+    </task>
+    <task id="LOCAL-00008" summary="chore: initial commit">
+      <option name="closed" value="true" />
+      <created>1788789538972</created>
+      <option name="number" value="00008" />
+      <option name="presentableId" value="LOCAL-00008" />
+      <option name="project" value="LOCAL" />
+      <updated>1788789538972</updated>
+    </task>
+    <task id="LOCAL-00009" summary="chore: initial commit">
+      <option name="closed" value="true" />
+      <created>1788789570548</created>
+      <option name="number" value="00009" />
+      <option name="presentableId" value="LOCAL-00009" />
+      <option name="project" value="LOCAL" />
+      <updated>1788789570548</updated>
+    </task>
+    <option name="localTasksCounter" value="10" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -293,6 +322,7 @@
     <MESSAGE value="configuration of phpStan and Twig CS Fixer with the scripts in composer.json" />
     <MESSAGE value="documentation of the scripts" />
     <MESSAGE value="chore: install grumphp as dev dependency" />
-    <option name="LAST_COMMIT_MESSAGE" value="chore: install grumphp as dev dependency" />
+    <MESSAGE value="chore: initial commit" />
+    <option name="LAST_COMMIT_MESSAGE" value="chore: initial commit" />
   </component>
 </project>
