@@ -23,7 +23,7 @@ Ce projet intègre plusieurs outils de qualité de code configurés via Composer
 | `composer test:twigcs` | Vérifie le formatage des templates Twig. |
 | `composer fix:twigcs` | Corrige automatiquement le formatage des templates Twig. |
 | `composer test:yaml` | Vérifie la syntaxe des fichiers de configuration YAML (`config/`). |
-
+| `composer db` | Crée la base de données, exécute les migrations et charge les fixtures. |
 **1. Récupération du projet**
 Clonez le dépôt Git sur votre machine :
 ```bash

@@ -5,22 +5,9 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="464bb54e-785a-4ce0-be6d-862b5b4ec2d4" name="Changes" comment="feat: add DoctrineFixturesBundle, Foundry and generate 500 advertisement fixtures">
-      <change afterPath="$PROJECT_DIR$/config/packages/zenstruck_foundry.yaml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/migrations/Version20260907153948.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/DataFixtures/AdvertisementFixtures.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/DataFixtures/AppFixtures.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/Entity/Advertisement.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/Factory/AdvertisementFactory.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/Repository/AdvertisementRepository.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/Story/AppStory.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/php.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/php.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/composer.json" beforeDir="false" afterPath="$PROJECT_DIR$/composer.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/composer.lock" beforeDir="false" afterPath="$PROJECT_DIR$/composer.lock" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/config/bundles.php" beforeDir="false" afterPath="$PROJECT_DIR$/config/bundles.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/config/reference.php" beforeDir="false" afterPath="$PROJECT_DIR$/config/reference.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/phpunit.dist.xml" beforeDir="false" afterPath="$PROJECT_DIR$/phpunit.dist.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/symfony.lock" beforeDir="false" afterPath="$PROJECT_DIR$/symfony.lock" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -282,7 +269,7 @@
       <workItem from="1788781057598" duration="1535000" />
       <workItem from="1788782859781" duration="6041000" />
       <workItem from="1788789331894" duration="2618000" />
-      <workItem from="1788791984511" duration="5275000" />
+      <workItem from="1788791984511" duration="6046000" />
     </task>
     <task id="LOCAL-00001" summary="second commit">
       <option name="closed" value="true" />
