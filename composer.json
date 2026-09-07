@@ -79,6 +79,37 @@
             "assets:install %PUBLIC_DIR%": "symfony-cmd",
             "importmap:install": "symfony-cmd"
         },
+        "start": [
+            "Composer\\Config::disableProcessTimeout",
+            "symfony serve"
+        ],
+        "test:phpcs": [
+            "php vendor/bin/php-cs-fixer fix --dry-run"
+        ],
+        "fix:phpcs": [
+            "php vendor/bin/php-cs-fixer fix"
+        ],
+        "test:twigcs": [
+            "php vendor/bin/twig-cs-fixer lint templates/"
+        ],
+        "fix:twigcs": [
+            "php vendor/bin/twig-cs-fixer fix templates/"
+        ],
+        "test": [
+            "@test:phpcs",
+            "@test:twigcs",
+            "@test:codeception"
+        ],
+        "fix": [
+            "@fix:phpcs",
+            "@fix:twigcs"
+        ],
+        "test:yaml": [
+            "@php bin/console lint:yaml config"
+        ],
+        "test:phpstan": [
+            "@vendor/bin/phpstan analyse"
+        ],
         "post-install-cmd": [
             "@auto-scripts"
         ],
