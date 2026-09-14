@@ -4,13 +4,14 @@
     <option name="selectedModelId" value="auto" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="464bb54e-785a-4ce0-be6d-862b5b4ec2d4" name="Changes" comment="feat: create Category entity">
-      <change afterPath="$PROJECT_DIR$/data/category.txt" afterDir="false" />
+    <list default="true" id="464bb54e-785a-4ce0-be6d-862b5b4ec2d4" name="Changes" comment="feat: add relation to advertisement and import fixture data">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/DataFixtures/AdvertisementFixtures.php" beforeDir="false" afterPath="$PROJECT_DIR$/src/DataFixtures/AdvertisementFixtures.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Entity/Advertisement.php" beforeDir="false" afterPath="$PROJECT_DIR$/src/Entity/Advertisement.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Entity/Category.php" beforeDir="false" afterPath="$PROJECT_DIR$/src/Entity/Category.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Factory/AdvertisementFactory.php" beforeDir="false" afterPath="$PROJECT_DIR$/src/Factory/AdvertisementFactory.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/controllers/csrf_protection_controller.js" beforeDir="false" afterPath="$PROJECT_DIR$/assets/controllers/csrf_protection_controller.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/controllers/hello_controller.js" beforeDir="false" afterPath="$PROJECT_DIR$/assets/controllers/hello_controller.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/compose.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/compose.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/config/packages/cache.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/config/packages/cache.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/category.txt" beforeDir="false" afterPath="$PROJECT_DIR$/Data/category.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/DataFixtures/CategoryFixtures.php" beforeDir="false" afterPath="$PROJECT_DIR$/src/DataFixtures/CategoryFixtures.php" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -275,7 +276,7 @@
       <workItem from="1788782859781" duration="6041000" />
       <workItem from="1788789331894" duration="2618000" />
       <workItem from="1788791984511" duration="6333000" />
-      <workItem from="1789385206228" duration="8567000" />
+      <workItem from="1789385206228" duration="9613000" />
     </task>
     <task id="LOCAL-00001" summary="second commit">
       <option name="closed" value="true" />
@@ -477,7 +478,15 @@
       <option name="project" value="LOCAL" />
       <updated>1789392195445</updated>
     </task>
-    <option name="localTasksCounter" value="26" />
+    <task id="LOCAL-00026" summary="feat: add relation to advertisement and import fixture data">
+      <option name="closed" value="true" />
+      <created>1789395312937</created>
+      <option name="number" value="00026" />
+      <option name="presentableId" value="LOCAL-00026" />
+      <option name="project" value="LOCAL" />
+      <updated>1789395312937</updated>
+    </task>
+    <option name="localTasksCounter" value="27" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -498,8 +507,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="chore: setup php-cs-fixer and update php version requirement" />
-    <MESSAGE value="chore: setup phpstan with symfony and doctrine extensions" />
     <MESSAGE value="chore: install twig-cs-fixer" />
     <MESSAGE value="chore: add composer scripts for qa and update documentation" />
     <MESSAGE value="chore: configure grumphp tasks and rules" />
@@ -523,6 +530,8 @@
     <MESSAGE value="feat: add new and edit controller actions" />
     <MESSAGE value="feat: add delete action and form" />
     <MESSAGE value="feat: create Category entity" />
-    <option name="LAST_COMMIT_MESSAGE" value="feat: create Category entity" />
+    <MESSAGE value="feat: add relation to advertisement and import fixture data from file" />
+    <MESSAGE value="feat: add relation to advertisement and import fixture data" />
+    <option name="LAST_COMMIT_MESSAGE" value="feat: add relation to advertisement and import fixture data" />
   </component>
 </project>
