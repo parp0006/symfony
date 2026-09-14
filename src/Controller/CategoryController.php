@@ -15,11 +15,20 @@ use Symfony\Component\Routing\Attribute\Route;
 class CategoryController extends AbstractController
 {
     #[Route('', name: 'app_category_index')]
-    public function index(CategoryRepository $categoryRepository): Response
-    {
-        $categories = $categoryRepository->findBy([], ['name' => 'ASC']);
+    public function index(
+        CategoryRepository $categoryRepository,
+        PaginatorInterface $paginator,
+        #[MapQueryParameter] int $page = 1,
+    ): Response {
+        $query = $categoryRepository->queryAllOrderedByName();
 
-        return $this->render('advertisement/index.html.twig', [
+        $categories = $paginator->paginate(
+            $query,
+            $page,
+            15
+        );
+
+        return $this->render('category/index.html.twig', [
             'categories' => $categories,
         ]);
     }
