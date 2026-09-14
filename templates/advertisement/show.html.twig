@@ -1,19 +1,38 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Annonces de la catégorie : {{ category.name }}{% endblock %}
+{% block title %}{{ advertisement.title }}{% endblock %}
 
 {% block body %}
     <div class="container my-4">
         <nav aria-label="breadcrumb" class="mb-3">
             <ol class="breadcrumb">
-                <li class="breadcrumb-item"><a href="{{ path('app_category_index') }}">Catégories</a></li>
-                <li class="breadcrumb-item active" aria-current="page">{{ category.name }}</li>
+                <li class="breadcrumb-item"><a href="{{ path('app_advertisement_index') }}">Annonces</a></li>
+                <li class="breadcrumb-item active" aria-current="page">{{ advertisement.title }}</li>
             </ol>
         </nav>
 
-        {{ include('advertisement/_list.html.twig', {
-            title: 'Annonces pour la catégorie : ' ~ category.name,
-            advertisements: advertisements,
-        }) }}
+        <h1>{{ advertisement.title }}</h1>
+
+        <p class="mb-2">
+            <strong>Catégorie :</strong>
+            <a href="{{ path('app_category_show', {id: advertisement.category.id}) }}" class="text-decoration-none">
+                <span class="badge bg-primary">{{ advertisement.category.name }}</span>
+            </a>
+        </p>
+
+        <p class="text-muted">Publiée le {{ advertisement.createdAt|date('d/m/Y à H:i') }} à {{ advertisement.location }}</p>
+
+        <h3 class="text-success">{{ advertisement.price }} €</h3>
+
+        <div class="card my-3">
+            <div class="card-body">
+                <p class="card-text">{{ advertisement.description|nl2br }}</p>
+            </div>
+        </div>
+
+        <div class="d-flex gap-2">
+            <a href="{{ path('app_advertisement_index') }}" class="btn btn-secondary">Retour à la liste</a>
+            <a href="{{ path('app_advertisement_edit', {id: advertisement.id}) }}" class="btn btn-warning">Modifier</a>
+        </div>
     </div>
 {% endblock %}

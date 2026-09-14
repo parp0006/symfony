@@ -24,7 +24,7 @@ class CategoryController extends AbstractController
     #[Route('/{id}', name: 'app_category_show', requirements: ['id' => '\d+'])]
     public function show(Category $category): Response
     {
-        return $this->render('advertisement/show.html.twig', [
+        return $this->render('category/show.html.twig', [
             'category' => $category,
             'advertisements' => $category->getAdvertisements(),
         ]);
