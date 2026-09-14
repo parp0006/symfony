@@ -1,0 +1,20 @@
+<h1>{{ title|default('Annonces') }}</h1>
+
+{% if advertisements is empty %}
+    <p class="alert alert-info">Aucune annonce trouvée.</p>
+{% else %}
+    <div class="row">
+        {% for advertisement in advertisements %}
+            <div class="col-md-4 mb-3">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ advertisement.title }}</h5>
+                        <p class="card-text">{{ advertisement.description|slice(0, 100) }}...</p>
+                        <p class="fw-bold text-success">{{ advertisement.price }} €</p>
+                        <a href="{{ path('app_advertisement_show', {id: advertisement.id}) }}" class="btn btn-primary btn-sm">Voir l'annonce</a>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% endif %}

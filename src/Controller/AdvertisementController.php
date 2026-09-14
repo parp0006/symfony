@@ -5,6 +5,7 @@ namespace App\Controller;
 use App\Entity\Advertisement;
 use App\Form\AdvertisementType;
 use App\Repository\AdvertisementRepository;
+use App\Repository\CategoryRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -14,12 +15,16 @@ use Symfony\Component\Routing\Attribute\Route;
 final class AdvertisementController extends AbstractController
 {
     #[Route('', name: 'app_advertisement_index', methods: ['GET'])]
-    public function index(AdvertisementRepository $advertisementRepository): Response
-    {
+    public function index(
+        AdvertisementRepository $advertisementRepository,
+        CategoryRepository $categoryRepository,
+    ): Response {
         $advertisements = $advertisementRepository->findAllOrderedByDate();
+        $categories = $categoryRepository->findBy([], ['name' => 'ASC']);
 
         return $this->render('advertisement/index.html.twig', [
             'advertisements' => $advertisements,
+            'categories' => $categories,
         ]);
     }
 
