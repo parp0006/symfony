@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Créer une annonce{% endblock %}
+
+{% block body %}
+    <h1>Créer une nouvelle annonce</h1>
+
+    {{ include('advertisement/_form.html.twig', {button_label: 'Créer'}) }}
+
+    <a href="{{ path('app_advertisement_index') }}" class="btn btn-secondary mt-3">Retour à la liste</a>
+{% endblock %}

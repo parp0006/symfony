@@ -4,14 +4,12 @@
     <option name="selectedModelId" value="auto" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="464bb54e-785a-4ce0-be6d-862b5b4ec2d4" name="Changes" comment="feat: add validation constraints">
-      <change beforePath="$PROJECT_DIR$/.idea/php.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/php.xml" afterDir="false" />
+    <list default="true" id="464bb54e-785a-4ce0-be6d-862b5b4ec2d4" name="Changes" comment="feat: add timestampable behavior for dates">
+      <change afterPath="$PROJECT_DIR$/templates/advertisement/_form.html.twig" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/templates/advertisement/edit.html.twig" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/templates/advertisement/new.html.twig" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/composer.json" beforeDir="false" afterPath="$PROJECT_DIR$/composer.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/composer.lock" beforeDir="false" afterPath="$PROJECT_DIR$/composer.lock" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/config/bundles.php" beforeDir="false" afterPath="$PROJECT_DIR$/config/bundles.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Entity/Advertisement.php" beforeDir="false" afterPath="$PROJECT_DIR$/src/Entity/Advertisement.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/symfony.lock" beforeDir="false" afterPath="$PROJECT_DIR$/symfony.lock" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Controller/AdvertisementController.php" beforeDir="false" afterPath="$PROJECT_DIR$/src/Controller/AdvertisementController.php" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -276,7 +274,7 @@
       <workItem from="1788782859781" duration="6041000" />
       <workItem from="1788789331894" duration="2618000" />
       <workItem from="1788791984511" duration="6333000" />
-      <workItem from="1789385206228" duration="5412000" />
+      <workItem from="1789385206228" duration="6019000" />
     </task>
     <task id="LOCAL-00001" summary="second commit">
       <option name="closed" value="true" />
@@ -446,7 +444,15 @@
       <option name="project" value="LOCAL" />
       <updated>1789390078619</updated>
     </task>
-    <option name="localTasksCounter" value="22" />
+    <task id="LOCAL-00022" summary="feat: add timestampable behavior for dates">
+      <option name="closed" value="true" />
+      <created>1789390904000</created>
+      <option name="number" value="00022" />
+      <option name="presentableId" value="LOCAL-00022" />
+      <option name="project" value="LOCAL" />
+      <updated>1789390904000</updated>
+    </task>
+    <option name="localTasksCounter" value="23" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -467,8 +473,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="configuration of phpStan and Twig CS Fixer with the scripts in composer.json" />
-    <MESSAGE value="documentation of the scripts" />
     <MESSAGE value="chore: install grumphp as dev dependency" />
     <MESSAGE value="chore: initial commit" />
     <MESSAGE value="docs: add README.md" />
@@ -492,6 +496,8 @@
     <MESSAGE value="feat: integrate Bootstrap via CDN, add home redirect layout" />
     <MESSAGE value="feat: create AdvertisementType with validation constraints and UX attributes" />
     <MESSAGE value="feat: add validation constraints" />
-    <option name="LAST_COMMIT_MESSAGE" value="feat: add validation constraints" />
+    <MESSAGE value="feat: add timestampable behavior for creation and update dates" />
+    <MESSAGE value="feat: add timestampable behavior for dates" />
+    <option name="LAST_COMMIT_MESSAGE" value="feat: add timestampable behavior for dates" />
   </component>
 </project>
