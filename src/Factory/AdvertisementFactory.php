@@ -40,6 +40,7 @@ final class AdvertisementFactory extends PersistentObjectFactory
             'price' => self::faker()->numberBetween(0, 1500),
             'title' => self::faker()->text(100),
             'updatedAt' => null,
+            'category' => CategoryFactory::random(),
         ];
     }
 
