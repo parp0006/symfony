@@ -4,9 +4,10 @@
     <option name="selectedModelId" value="auto" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="464bb54e-785a-4ce0-be6d-862b5b4ec2d4" name="Changes" comment="chore: disable symfony ux turbo stimulus controller">
+    <list default="true" id="464bb54e-785a-4ce0-be6d-862b5b4ec2d4" name="Changes" comment="feat: create AdvertisementType with validation constraints and UX attributes">
+      <change afterPath="$PROJECT_DIR$/src/Form/AdvertisementType.php" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/templates/base.html.twig" beforeDir="false" afterPath="$PROJECT_DIR$/templates/base.html.twig" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Entity/Advertisement.php" beforeDir="false" afterPath="$PROJECT_DIR$/src/Entity/Advertisement.php" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -269,7 +270,7 @@
       <workItem from="1788782859781" duration="6041000" />
       <workItem from="1788789331894" duration="2618000" />
       <workItem from="1788791984511" duration="6333000" />
-      <workItem from="1789385206228" duration="3595000" />
+      <workItem from="1789385206228" duration="4751000" />
     </task>
     <task id="LOCAL-00001" summary="second commit">
       <option name="closed" value="true" />
@@ -423,7 +424,15 @@
       <option name="project" value="LOCAL" />
       <updated>1789388293902</updated>
     </task>
-    <option name="localTasksCounter" value="20" />
+    <task id="LOCAL-00020" summary="feat: integrate Bootstrap via CDN, add home redirect layout">
+      <option name="closed" value="true" />
+      <created>1789389087666</created>
+      <option name="number" value="00020" />
+      <option name="presentableId" value="LOCAL-00020" />
+      <option name="project" value="LOCAL" />
+      <updated>1789389087666</updated>
+    </task>
+    <option name="localTasksCounter" value="21" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -444,8 +453,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="second commit" />
-    <MESSAGE value="add reamde.md" />
     <MESSAGE value="configuration of cs fixer" />
     <MESSAGE value="configuration of phpStan and Twig CS Fixer with the scripts in composer.json" />
     <MESSAGE value="documentation of the scripts" />
@@ -468,6 +475,9 @@
     <MESSAGE value="feat: add repository method controller, views for listing and detail" />
     <MESSAGE value="feat: add listing and detail pages" />
     <MESSAGE value="chore: disable symfony ux turbo stimulus controller" />
-    <option name="LAST_COMMIT_MESSAGE" value="chore: disable symfony ux turbo stimulus controller" />
+    <MESSAGE value="feat: integrate Bootstrap via CDN, add home redirect and base layout" />
+    <MESSAGE value="feat: integrate Bootstrap via CDN, add home redirect layout" />
+    <MESSAGE value="feat: create AdvertisementType with validation constraints and UX attributes" />
+    <option name="LAST_COMMIT_MESSAGE" value="feat: create AdvertisementType with validation constraints and UX attributes" />
   </component>
 </project>
