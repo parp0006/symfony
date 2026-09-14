@@ -10,3 +10,4 @@ parameters:
         - tests/bootstrap.php
     ignoreErrors:
             - '#Property App\\Entity\\Advertisement::\$id .* is never assigned int.*#'
+            - '#Property App\\Entity\\Category::\$id .* is never assigned int.*#'
