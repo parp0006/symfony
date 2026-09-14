@@ -1,0 +1,26 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Liste des annonces - Symfony For Sale{% endblock %}
+
+{% block body %}
+    <div class="container my-4">
+        <h1>Liste des annonces</h1>
+
+        <ul class="list-group mt-3">
+            {% for advertisement in advertisements %}
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <div>
+                        <a href="{{ path('app_advertisement_show', {id: advertisement.id}) }}">
+                            <strong>{{ advertisement.title }}</strong>
+                        </a>
+                        <br>
+                        <small class="text-muted">Publiée le {{ advertisement.createdAt|date('d/m/Y à H:i') }}</small>
+                    </div>
+                    <a href="{{ path('app_advertisement_show', {id: advertisement.id}) }}" class="btn btn-sm btn-outline-primary">Voir le détail</a>
+                </li>
+            {% else %}
+                <li class="list-group-item">Aucune annonce trouvée.</li>
+            {% endfor %}
+        </ul>
+    </div>
+{% endblock %}

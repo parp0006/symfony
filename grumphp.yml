@@ -29,6 +29,8 @@ grumphp:
                 - "die("
                 - "exit("
                 - "exit;"
+            ignore_patterns:
+                - 'config/reference.php'
 
         phpstan:
             triggered_by:
@@ -45,5 +47,6 @@ grumphp:
                 - twig
 
         phpcsfixer:
+            config: '.php-cs-fixer.dist.php'
             triggered_by:
                 - php
