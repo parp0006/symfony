@@ -7,9 +7,11 @@ use App\Form\AdvertisementType;
 use App\Repository\AdvertisementRepository;
 use App\Repository\CategoryRepository;
 use Doctrine\ORM\EntityManagerInterface;
+use Knp\Component\Pager\PaginatorInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpKernel\Attribute\MapQueryParameter;
 use Symfony\Component\Routing\Attribute\Route;
 
 final class AdvertisementController extends AbstractController
@@ -18,8 +20,12 @@ final class AdvertisementController extends AbstractController
     public function index(
         AdvertisementRepository $advertisementRepository,
         CategoryRepository $categoryRepository,
+        PaginatorInterface $paginator,
+        #[MapQueryParameter] int $page = 1,
     ): Response {
-        $advertisements = $advertisementRepository->findAllOrderedByDate();
+        $query = $advertisementRepository->queryAllOrderedByDateWithCategory();
+        $advertisements = $paginator->paginate($query, $page, 15);
+
         $categories = $categoryRepository->findBy([], ['name' => 'ASC']);
 
         return $this->render('advertisement/index.html.twig', [
