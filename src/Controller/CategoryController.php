@@ -16,7 +16,7 @@ class CategoryController extends AbstractController
     {
         $categories = $categoryRepository->findBy([], ['name' => 'ASC']);
 
-        return $this->render('category/index.html.twig', [
+        return $this->render('advertisement/index.html.twig', [
             'categories' => $categories,
         ]);
     }

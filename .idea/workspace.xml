@@ -4,12 +4,12 @@
     <option name="selectedModelId" value="auto" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="464bb54e-785a-4ce0-be6d-862b5b4ec2d4" name="Changes" comment="feat: use CategoryStory for data loading and rename of Data">
-      <change afterPath="$PROJECT_DIR$/templates/advertisement/_list.html.twig" afterDir="false" />
+    <list default="true" id="464bb54e-785a-4ce0-be6d-862b5b4ec2d4" name="Changes" comment="feat: add category listing and filter views">
+      <change afterPath="$PROJECT_DIR$/templates/category/show.html.twig" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Controller/AdvertisementController.php" beforeDir="false" afterPath="$PROJECT_DIR$/src/Controller/AdvertisementController.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/templates/advertisement/index.html.twig" beforeDir="false" afterPath="$PROJECT_DIR$/templates/advertisement/index.html.twig" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/templates/advertisement/show.html.twig" beforeDir="false" afterPath="$PROJECT_DIR$/templates/advertisement/show.html.twig" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Controller/CategoryController.php" beforeDir="false" afterPath="$PROJECT_DIR$/src/Controller/CategoryController.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/advertisement/_list.html.twig" beforeDir="false" afterPath="$PROJECT_DIR$/templates/advertisement/_list.html.twig" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/base.html.twig" beforeDir="false" afterPath="$PROJECT_DIR$/templates/base.html.twig" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -274,7 +274,7 @@
       <workItem from="1788782859781" duration="6041000" />
       <workItem from="1788789331894" duration="2618000" />
       <workItem from="1788791984511" duration="6333000" />
-      <workItem from="1789385206228" duration="10457000" />
+      <workItem from="1789385206228" duration="12050000" />
     </task>
     <task id="LOCAL-00001" summary="second commit">
       <option name="closed" value="true" />
@@ -492,7 +492,15 @@
       <option name="project" value="LOCAL" />
       <updated>1789396183907</updated>
     </task>
-    <option name="localTasksCounter" value="28" />
+    <task id="LOCAL-00028" summary="feat: add category listing and filter views">
+      <option name="closed" value="true" />
+      <created>1789397052410</created>
+      <option name="number" value="00028" />
+      <option name="presentableId" value="LOCAL-00028" />
+      <option name="project" value="LOCAL" />
+      <updated>1789397052410</updated>
+    </task>
+    <option name="localTasksCounter" value="29" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -513,7 +521,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="chore: configure grumphp tasks and rules" />
     <MESSAGE value="chore: install and configure ide plugins" />
     <MESSAGE value="chore: configure database volume, expose ports and add adminer service" />
     <MESSAGE value="chore: configure database volume and add adminer service" />
@@ -538,6 +545,7 @@
     <MESSAGE value="feat: add relation to advertisement and import fixture data" />
     <MESSAGE value="feat: use CategoryStory for data loading and rename of Data folder" />
     <MESSAGE value="feat: use CategoryStory for data loading and rename of Data" />
-    <option name="LAST_COMMIT_MESSAGE" value="feat: use CategoryStory for data loading and rename of Data" />
+    <MESSAGE value="feat: add category listing and filter views" />
+    <option name="LAST_COMMIT_MESSAGE" value="feat: add category listing and filter views" />
   </component>
 </project>

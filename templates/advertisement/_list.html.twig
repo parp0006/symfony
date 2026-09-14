@@ -12,6 +12,11 @@
                         <p class="card-text">{{ advertisement.description|slice(0, 100) }}...</p>
                         <p class="fw-bold text-success">{{ advertisement.price }} €</p>
                         <a href="{{ path('app_advertisement_show', {id: advertisement.id}) }}" class="btn btn-primary btn-sm">Voir l'annonce</a>
+                        <p class="card-text mb-1">
+                            <a href="{{ path('app_category_show', {id: advertisement.category.id}) }}" class="text-decoration-none">
+                                <span class="badge bg-secondary">{{ advertisement.category.name }}</span>
+                            </a>
+                        </p>
                     </div>
                 </div>
             </div>
