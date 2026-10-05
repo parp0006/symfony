@@ -17,12 +17,12 @@
         "php": ">=8.2",
         "ext-ctype": "*",
         "ext-iconv": "*",
-        "doctrine/doctrine-bundle": "^3.3",
+        "doctrine/doctrine-bundle": "^3.3.2",
         "doctrine/doctrine-migrations-bundle": "^4.0",
-        "doctrine/orm": "^3.6",
+        "doctrine/orm": "^3.7.3",
         "knplabs/knp-paginator-bundle": "^6.11",
         "phpdocumentor/reflection-docblock": "^6.0",
-        "phpstan/phpdoc-parser": "^2.3",
+        "phpstan/phpdoc-parser": "^2.3.6",
         "stof/doctrine-extensions-bundle": "^1.15",
         "symfony/asset": "7.4.*",
         "symfony/asset-mapper": "7.4.*",
@@ -37,7 +37,7 @@
         "symfony/intl": "7.4.*",
         "symfony/mailer": "7.4.*",
         "symfony/mime": "7.4.*",
-        "symfony/monolog-bundle": "^3.0|^4.0",
+        "symfony/monolog-bundle": "^3.0|^4.1",
         "symfony/notifier": "7.4.*",
         "symfony/process": "7.4.*",
         "symfony/property-access": "7.4.*",
@@ -45,16 +45,16 @@
         "symfony/runtime": "7.4.*",
         "symfony/security-bundle": "7.4.*",
         "symfony/serializer": "7.4.*",
-        "symfony/stimulus-bundle": "^3.4",
+        "symfony/stimulus-bundle": "^3.5.1",
         "symfony/string": "7.4.*",
         "symfony/translation": "7.4.*",
         "symfony/twig-bundle": "7.4.*",
-        "symfony/ux-turbo": "^3.4",
+        "symfony/ux-turbo": "^3.5.1",
         "symfony/validator": "7.4.*",
         "symfony/web-link": "7.4.*",
         "symfony/yaml": "7.4.*",
-        "twig/extra-bundle": "^2.12|^3.0",
-        "twig/twig": "^2.12|^3.0"
+        "twig/extra-bundle": "^2.12|^3.29",
+        "twig/twig": "^2.12|^3.30"
     },
     "config": {
         "allow-plugins": {
@@ -96,17 +96,23 @@
             "Composer\\Config::disableProcessTimeout",
             "symfony serve"
         ],
-        "test:phpcs": [
+        "test:csfixer": [
             "php vendor/bin/php-cs-fixer fix --dry-run"
         ],
-        "fix:phpcs": [
+        "fix:csfixer": [
             "php vendor/bin/php-cs-fixer fix"
         ],
-        "test:twigcs": [
+        "test:twig": [
             "php vendor/bin/twig-cs-fixer lint templates/"
         ],
-        "fix:twigcs": [
+        "fix:twig": [
             "php vendor/bin/twig-cs-fixer fix templates/"
+        ],
+        "test:yaml": [
+            "php bin/console lint:yaml config"
+        ],
+        "test:phpstan": [
+            "vendor/bin/phpstan analyse"
         ],
         "test:codeception": [
             "php vendor/bin/codecept clean",
@@ -116,20 +122,15 @@
             "php vendor/bin/codecept run"
         ],
         "test": [
-            "@test:phpcs",
-            "@test:twigcs",
-            "@test:codeception",
+            "@test:csfixer",
+            "@test:twig",
+            "@test:yaml",
+            "@test:phpstan",
             "@test:codeception"
         ],
         "fix": [
-            "@fix:phpcs",
-            "@fix:twigcs"
-        ],
-        "test:yaml": [
-            "@php bin/console lint:yaml config"
-        ],
-        "test:phpstan": [
-            "@vendor/bin/phpstan analyse"
+            "@fix:csfixer",
+            "@fix:twig"
         ],
         "db": [
             "php bin/console doctrine:database:drop --force --if-exists",
@@ -144,6 +145,20 @@
             "@auto-scripts"
         ]
     },
+    "scripts-descriptions": {
+        "start": "execute la commande symfony serve qui lance le serveur.",
+        "test:csfixer": "execute la differenciation pour voir les modification a faire pour que le fichier corresponde a la norme expecter par cs fixer (fichier php)",
+        "fix:csfixer":"change le fichier pour qu'il corresponde a la norme expecter par cs fixer (fichier php)",
+        "tests:twig":"execute la differenciation pour voir les modification a faire pour que le fichier corresponde a la norme expecter par cs fixer (fichier twig)",
+        "fix:twig":"change le fichier pour qu'il corresponde a la norme expecter par cs fixer (fichier twig)",
+        "test": "lance les tests pour cs-fixer, twig cs fixer et lance les tests de codeception",
+        "fix":"lance les fix pour cs-fixer et twig cs fixer",
+        "test:yaml": "execute la commande de linting pour les fichiers yaml",
+        "test:phpstan": "execute la commande de phpstan pour analyser le code",
+        "db": "Destruction forcée de la base de données, Création de la base de données, Application des migrations successives sans questions interactives et Génération des données factices sans questions interactives ",
+        "test:codeception": "nettoie les tests, supprime la base de données de test si elle existe, crée la base de données de test, crée le schéma de la base de données de test et lance les tests codeception"
+    },
+
     "conflict": {
         "symfony/symfony": "*"
     },
@@ -155,23 +170,20 @@
     },
     "require-dev": {
         "codeception/codeception": "^5.3",
-        "codeception/module-asserts": "^3.3",
-        "codeception/module-doctrine2": "^3.0",
-        "codeception/module-symfony": "^3.11",
         "doctrine/doctrine-fixtures-bundle": "^4.3",
-        "friendsofphp/php-cs-fixer": "^3.95",
-        "phpro/grumphp": "^2.23",
-        "phpstan/phpstan": "^2.2",
+        "friendsofphp/php-cs-fixer": "^3.95.27",
+        "phpro/grumphp": "^2.25",
+        "phpstan/phpstan": "^2.2.17",
         "phpstan/phpstan-doctrine": "^2.0",
         "phpstan/phpstan-symfony": "^2.0",
-        "phpunit/phpunit": "^13.3",
+        "phpunit/phpunit": "^13.4.1",
         "symfony/browser-kit": "7.4.*",
         "symfony/css-selector": "7.4.*",
         "symfony/debug-bundle": "7.4.*",
-        "symfony/maker-bundle": "^1.0",
+        "symfony/maker-bundle": "^1.68",
         "symfony/stopwatch": "7.4.*",
         "symfony/web-profiler-bundle": "7.4.*",
-        "vincentlanglet/twig-cs-fixer": "^4.1",
-        "zenstruck/foundry": "^2.12"
+        "vincentlanglet/twig-cs-fixer": "^4.1.1",
+        "zenstruck/foundry": "^2.13"
     }
 }
