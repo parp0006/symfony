@@ -19,4 +19,5 @@ return (new PhpCsFixer\Config())
     ])
     ->setParallelConfig(new ParallelConfig(4, 20))
     ->setFinder($finder)
+    ->setCacheFile(__DIR__.'/var/.php-cs-fixer.cache')
     ;

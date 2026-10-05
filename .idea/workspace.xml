@@ -4,13 +4,14 @@
     <option name="selectedModelId" value="auto" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="464bb54e-785a-4ce0-be6d-862b5b4ec2d4" name="Changes" comment="test: setup Application test suite and modules">
+    <list default="true" id="464bb54e-785a-4ce0-be6d-862b5b4ec2d4" name="Changes" comment="test: add ListCest functional tests and fix paginatio">
+      <change afterPath="$PROJECT_DIR$/.twig-cs-fixer.dist.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/php.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/php.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/symfony-for-sale.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/symfony-for-sale.iml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.php-cs-fixer.dist.php" beforeDir="false" afterPath="$PROJECT_DIR$/.php-cs-fixer.dist.php" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/composer.json" beforeDir="false" afterPath="$PROJECT_DIR$/composer.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/config/packages/translation.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/config/packages/translation.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/templates/advertisement/index.html.twig" beforeDir="false" afterPath="$PROJECT_DIR$/templates/advertisement/index.html.twig" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/Application.suite.yml" beforeDir="false" afterPath="$PROJECT_DIR$/tests/Application.suite.yml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/Support/_generated/ApplicationTesterActions.php" beforeDir="false" afterPath="$PROJECT_DIR$/tests/Support/_generated/ApplicationTesterActions.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/composer.lock" beforeDir="false" afterPath="$PROJECT_DIR$/composer.lock" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -174,7 +175,6 @@
       <path value="$PROJECT_DIR$/vendor/friendsofphp/php-cs-fixer" />
       <path value="$PROJECT_DIR$/vendor/fidry/cpu-core-counter" />
       <path value="$PROJECT_DIR$/vendor/phpstan/phpstan" />
-      <path value="$PROJECT_DIR$/vendor/phpstan/extension-installer" />
       <path value="$PROJECT_DIR$/vendor/phpstan/phpstan-beberlei-assert" />
       <path value="$PROJECT_DIR$/vendor/phpstan/phpstan-symfony" />
       <path value="$PROJECT_DIR$/vendor/phpstan/phpstan-doctrine" />
@@ -224,6 +224,7 @@
       <path value="$PROJECT_DIR$/vendor/codeception/module-symfony" />
       <path value="$PROJECT_DIR$/vendor/codeception/module-asserts" />
       <path value="$PROJECT_DIR$/vendor/codeception/module-doctrine2" />
+      <path value="$PROJECT_DIR$/vendor/phpstan/extension-installer" />
     </include_path>
   </component>
   <component name="ProblemsViewState">
@@ -298,7 +299,7 @@
       <workItem from="1788789331894" duration="2618000" />
       <workItem from="1788791984511" duration="6333000" />
       <workItem from="1789385206228" duration="14812000" />
-      <workItem from="1791200807681" duration="6769000" />
+      <workItem from="1791200807681" duration="8123000" />
     </task>
     <task id="LOCAL-00001" summary="second commit">
       <option name="closed" value="true" />
@@ -588,7 +589,15 @@
       <option name="project" value="LOCAL" />
       <updated>1791205112357</updated>
     </task>
-    <option name="localTasksCounter" value="37" />
+    <task id="LOCAL-00037" summary="test: add ListCest functional tests and fix paginatio">
+      <option name="closed" value="true" />
+      <created>1791209014815</created>
+      <option name="number" value="00037" />
+      <option name="presentableId" value="LOCAL-00037" />
+      <option name="project" value="LOCAL" />
+      <updated>1791209014815</updated>
+    </task>
+    <option name="localTasksCounter" value="38" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -609,9 +618,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="feat: add repository method controller, views for listing and detail" />
-    <MESSAGE value="feat: add listing and detail pages" />
-    <MESSAGE value="chore: disable symfony ux turbo stimulus controller" />
     <MESSAGE value="feat: integrate Bootstrap via CDN, add home redirect and base layout" />
     <MESSAGE value="feat: integrate Bootstrap via CDN, add home redirect layout" />
     <MESSAGE value="feat: create AdvertisementType with validation constraints and UX attributes" />
@@ -634,6 +640,9 @@
     <MESSAGE value="test: setup Codeception and testing environment" />
     <MESSAGE value="ci: update QA tools configuration and Docker environment" />
     <MESSAGE value="test: setup Application test suite and modules" />
-    <option name="LAST_COMMIT_MESSAGE" value="test: setup Application test suite and modules" />
+    <MESSAGE value="test: add Advertisement/ListCest functional tests and fix pagination &amp; listing" />
+    <MESSAGE value="test: add ListCest functional tests and fix pagination &amp; listing" />
+    <MESSAGE value="test: add ListCest functional tests and fix paginatio" />
+    <option name="LAST_COMMIT_MESSAGE" value="test: add ListCest functional tests and fix paginatio" />
   </component>
 </project>

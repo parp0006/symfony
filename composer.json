@@ -60,6 +60,7 @@
         "allow-plugins": {
             "php-http/discovery": true,
             "phpro/grumphp": true,
+            "phpstan/extension-installer": true,
             "symfony/flex": true,
             "symfony/runtime": true
         },
@@ -100,7 +101,7 @@
             "php vendor/bin/php-cs-fixer fix --dry-run"
         ],
         "fix:csfixer": [
-            "php vendor/bin/php-cs-fixer fix"
+            "php vendor/bin/php-cs-fixer fix --no-progress"
         ],
         "test:twig": [
             "php vendor/bin/twig-cs-fixer lint templates/"
@@ -112,7 +113,8 @@
             "php bin/console lint:yaml config"
         ],
         "test:phpstan": [
-            "vendor/bin/phpstan analyse"
+            "php vendor/bin/codecept build",
+            "php vendor/bin/phpstan analyse"
         ],
         "test:codeception": [
             "php vendor/bin/codecept clean",
@@ -175,6 +177,7 @@
         "doctrine/doctrine-fixtures-bundle": "^4.3",
         "friendsofphp/php-cs-fixer": "^3.95.27",
         "phpro/grumphp": "^2.25",
+        "phpstan/extension-installer": "^1.4",
         "phpstan/phpstan": "^2.2.17",
         "phpstan/phpstan-doctrine": "^2.0",
         "phpstan/phpstan-symfony": "^2.0",

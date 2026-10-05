@@ -1,5 +1,6 @@
 parameters:
     level: 6
+    tmpDir: var/cache/phpstan
     paths:
         - bin/
         - config/
@@ -8,7 +9,7 @@ parameters:
         - tests/
     excludePaths:
         - tests/bootstrap.php
-        - tests/Support/_generated (?)
+        - tests/Support/_generated
     ignoreErrors:
-            - '#Property App\\Entity\\Advertisement::\$id .* is never assigned int.*#'
-            - '#Property App\\Entity\\Category::\$id .* is never assigned int.*#'
+        - '#Property App\\Entity\\Advertisement::\$id .* is never assigned int.*#'
+        - '#Property App\\Entity\\Category::\$id .* is never assigned int.*#'
