@@ -116,8 +116,7 @@
         ],
         "test:codeception": [
             "php vendor/bin/codecept clean",
-            "php bin/console doctrine:database:drop --env=test --force --if-exists",
-            "php bin/console doctrine:database:create --env=test",
+            "rm -f var/data_test.db",
             "php bin/console doctrine:schema:create --env=test",
             "php vendor/bin/codecept run"
         ],
