@@ -108,9 +108,17 @@
         "fix:twigcs": [
             "php vendor/bin/twig-cs-fixer fix templates/"
         ],
+        "test:codeception": [
+            "php vendor/bin/codecept clean",
+            "php bin/console doctrine:database:drop --env=test --force --if-exists",
+            "php bin/console doctrine:database:create --env=test",
+            "php bin/console doctrine:schema:create --env=test",
+            "php vendor/bin/codecept run"
+        ],
         "test": [
             "@test:phpcs",
             "@test:twigcs",
+            "@test:codeception",
             "@test:codeception"
         ],
         "fix": [
@@ -146,6 +154,10 @@
         }
     },
     "require-dev": {
+        "codeception/codeception": "^5.3",
+        "codeception/module-asserts": "^3.3",
+        "codeception/module-doctrine2": "^3.0",
+        "codeception/module-symfony": "^3.11",
         "doctrine/doctrine-fixtures-bundle": "^4.3",
         "friendsofphp/php-cs-fixer": "^3.95",
         "phpro/grumphp": "^2.23",

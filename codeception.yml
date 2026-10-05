@@ -1,0 +1,4 @@
+# codeception.yml
+params:
+    - .env
+    - .env.test
