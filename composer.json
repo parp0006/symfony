@@ -101,7 +101,7 @@
             "php vendor/bin/php-cs-fixer fix --dry-run"
         ],
         "fix:csfixer": [
-            "php vendor/bin/php-cs-fixer fix --no-progress"
+            "php vendor/bin/php-cs-fixer fix --show-progress=none"
         ],
         "test:twig": [
             "php vendor/bin/twig-cs-fixer lint templates/"
@@ -117,6 +117,8 @@
             "php vendor/bin/phpstan analyse"
         ],
         "test:codeception": [
+            "php vendor/bin/codecept run --group available",
+            "php vendor/bin/codecept run --skip-group available",
             "php vendor/bin/codecept clean",
             "rm -f var/data_test.db",
             "php bin/console doctrine:schema:create --env=test",

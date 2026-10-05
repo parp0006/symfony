@@ -7,6 +7,11 @@ use App\Factory\CategoryFactory;
 
 class ListCest
 {
+    public function _before(\ApplicationTester $I): void
+    {
+        AdvertisementFactory::repository()->truncate();
+    }
+
     public function testEmptyList(\ApplicationTester $I): void
     {
         $I->amOnPage('/');

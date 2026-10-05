@@ -4,14 +4,15 @@
     <option name="selectedModelId" value="auto" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="464bb54e-785a-4ce0-be6d-862b5b4ec2d4" name="Changes" comment="test: add ListCest functional tests and fix paginatio">
-      <change afterPath="$PROJECT_DIR$/.twig-cs-fixer.dist.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/php.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/php.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/symfony-for-sale.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/symfony-for-sale.iml" afterDir="false" />
+    <list default="true" id="464bb54e-785a-4ce0-be6d-862b5b4ec2d4" name="Changes" comment="est: add AvailabilityCest for smoke testing with dataProvider and groups">
+      <change afterPath="$PROJECT_DIR$/tests/Application/Advertisement/CRUDCest.php" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/tests/Application/AvailabilityCest.php" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.php-cs-fixer.dist.php" beforeDir="false" afterPath="$PROJECT_DIR$/.php-cs-fixer.dist.php" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/composer.json" beforeDir="false" afterPath="$PROJECT_DIR$/composer.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/composer.lock" beforeDir="false" afterPath="$PROJECT_DIR$/composer.lock" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/phpstan.dist.neon" beforeDir="false" afterPath="$PROJECT_DIR$/phpstan.dist.neon" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Form/AdvertisementType.php" beforeDir="false" afterPath="$PROJECT_DIR$/src/Form/AdvertisementType.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/advertisement/show.html.twig" beforeDir="false" afterPath="$PROJECT_DIR$/templates/advertisement/show.html.twig" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/Application/Advertisement/ListCest.php" beforeDir="false" afterPath="$PROJECT_DIR$/tests/Application/Advertisement/ListCest.php" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -20,7 +21,9 @@
   </component>
   <component name="ComposerSettings" synchronizationState="SYNCHRONIZE">
     <pharConfigPath>$PROJECT_DIR$/composer.json</pharConfigPath>
-    <execution />
+    <execution>
+      <executable path="composer" />
+    </execution>
   </component>
   <component name="CopilotPersistence">
     <persistenceIdMap>
@@ -228,7 +231,7 @@
     </include_path>
   </component>
   <component name="ProblemsViewState">
-    <option name="selectedTabId" value="CurrentFile" />
+    <option name="selectedTabId" value="QODANA_PROBLEMS_VIEW_TAB" />
   </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 4,
@@ -299,7 +302,7 @@
       <workItem from="1788789331894" duration="2618000" />
       <workItem from="1788791984511" duration="6333000" />
       <workItem from="1789385206228" duration="14812000" />
-      <workItem from="1791200807681" duration="8123000" />
+      <workItem from="1791200807681" duration="15097000" />
     </task>
     <task id="LOCAL-00001" summary="second commit">
       <option name="closed" value="true" />
@@ -597,7 +600,15 @@
       <option name="project" value="LOCAL" />
       <updated>1791209014815</updated>
     </task>
-    <option name="localTasksCounter" value="38" />
+    <task id="LOCAL-00038" summary="chore: refactor code quality tools configuration, extensions">
+      <option name="closed" value="true" />
+      <created>1791210293362</created>
+      <option name="number" value="00038" />
+      <option name="presentableId" value="LOCAL-00038" />
+      <option name="project" value="LOCAL" />
+      <updated>1791210293362</updated>
+    </task>
+    <option name="localTasksCounter" value="39" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -618,9 +629,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="feat: integrate Bootstrap via CDN, add home redirect and base layout" />
-    <MESSAGE value="feat: integrate Bootstrap via CDN, add home redirect layout" />
-    <MESSAGE value="feat: create AdvertisementType with validation constraints and UX attributes" />
     <MESSAGE value="feat: add validation constraints" />
     <MESSAGE value="feat: add timestampable behavior for creation and update dates" />
     <MESSAGE value="feat: add timestampable behavior for dates" />
@@ -643,6 +651,9 @@
     <MESSAGE value="test: add Advertisement/ListCest functional tests and fix pagination &amp; listing" />
     <MESSAGE value="test: add ListCest functional tests and fix pagination &amp; listing" />
     <MESSAGE value="test: add ListCest functional tests and fix paginatio" />
-    <option name="LAST_COMMIT_MESSAGE" value="test: add ListCest functional tests and fix paginatio" />
+    <MESSAGE value="chore: refactor code quality tools configuration, extensions and cache paths" />
+    <MESSAGE value="chore: refactor code quality tools configuration, extensions" />
+    <MESSAGE value="est: add AvailabilityCest for smoke testing with dataProvider and groups" />
+    <option name="LAST_COMMIT_MESSAGE" value="est: add AvailabilityCest for smoke testing with dataProvider and groups" />
   </component>
 </project>

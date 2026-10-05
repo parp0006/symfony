@@ -33,6 +33,10 @@
         <div class="d-flex gap-2">
             <a href="{{ path('app_advertisement_index') }}" class="btn btn-secondary">Retour à la liste</a>
             <a href="{{ path('app_advertisement_edit', {id: advertisement.id}) }}" class="btn btn-warning">Modifier</a>
+            <form action="{{ path('app_advertisement_delete', {id: advertisement.id}) }}" method="post" onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer cette annonce ?');">
+                <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ advertisement.id) }}">
+                <button type="submit" class="btn btn-danger">Supprimer</button>
+            </form>
         </div>
     </div>
 {% endblock %}
