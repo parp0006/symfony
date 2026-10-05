@@ -1,0 +1,7 @@
+actor: ApplicationTester
+modules:
+    enabled:
+        - Asserts
+        - Symfony
+        - Doctrine2:
+              depends: Symfony

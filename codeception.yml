@@ -1,4 +1,13 @@
 # codeception.yml
+paths:
+    tests: tests
+    output: tests/_output
+    data: tests/Support/Data
+    support: tests/Support
+    envs: tests/_envs
+
+actor_suffix: Tester
+
 params:
     - .env
     - .env.test
