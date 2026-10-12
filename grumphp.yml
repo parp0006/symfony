@@ -3,7 +3,16 @@ grumphp:
         enabled: false
     tasks:
         composer: null
-
+        git_blacklist:
+            keywords:
+                - 'dump('
+                - 'var_dump('
+                - 'print_r('
+                - 'die('
+                - 'exit('
+                - 'exit;'
+            ignore_patterns:
+                - 'config/reference.php'
         git_commit_message:
             enforce_capitalized_subject: false
             type_scope_conventions:
@@ -20,33 +29,26 @@ grumphp:
                     - style
                     - test
                 scopes: []
-
-        git_blacklist:
-            keywords:
-                - "dump("
-                - "var_dump("
-                - "print_r("
-                - "die("
-                - "exit("
-                - "exit;"
-            ignore_patterns:
-                - 'config/reference.php'
-
-        phpstan:
-            triggered_by:
-                - php
-
-        composer_script:
+        composer_script_yaml:
             script: test:yaml
             triggered_by:
                 - yaml
                 - yml
-
+            metadata:
+                task: composer_script
+        composer_script_twig:
+            script: test:twig
+            triggered_by:
+                - twig
+            metadata:
+                task: composer_script
         twigcsfixer:
             triggered_by:
                 - twig
-
         phpcsfixer:
             config: '.php-cs-fixer.dist.php'
+            triggered_by:
+                - php
+        phpstan:
             triggered_by:
                 - php

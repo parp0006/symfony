@@ -2,22 +2,26 @@
 
 use PhpCsFixer\Runner\Parallel\ParallelConfig;
 
-$finder = (new PhpCsFixer\Finder())
+$finder = new PhpCsFixer\Finder()
     ->in(__DIR__)
-    ->exclude('var')
-    ->exclude('tests/Support/_generated')
+    ->exclude([
+        'var',
+        'tests/_support/_generated',
+    ])
     ->notPath([
         'config/bundles.php',
         'config/reference.php',
     ])
 ;
 
-return (new PhpCsFixer\Config())
+return new PhpCsFixer\Config()
     ->setRules([
         '@Symfony' => true,
-        'new_expression_parentheses' => true,
+        'new_expression_parentheses' => [
+            'use_parentheses' => false,
+        ],
     ])
-    ->setParallelConfig(new ParallelConfig(4, 20))
     ->setFinder($finder)
+    ->setParallelConfig(new ParallelConfig(4, 20))
     ->setCacheFile(__DIR__.'/var/.php-cs-fixer.cache')
     ;

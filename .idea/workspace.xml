@@ -4,7 +4,10 @@
     <option name="selectedModelId" value="auto" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="464bb54e-785a-4ce0-be6d-862b5b4ec2d4" name="Changes" comment="fix: debuging of tests" />
+    <list default="true" id="464bb54e-785a-4ce0-be6d-862b5b4ec2d4" name="Changes" comment="fix: change verison of php">
+      <change beforePath="$PROJECT_DIR$/phpstan.dist.neon" beforeDir="false" afterPath="$PROJECT_DIR$/phpstan.dist.neon" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/phpunit.dist.xml" beforeDir="false" afterPath="$PROJECT_DIR$/phpunit.dist.xml" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -679,7 +682,15 @@
       <option name="project" value="LOCAL" />
       <updated>1791817863866</updated>
     </task>
-    <option name="localTasksCounter" value="49" />
+    <task id="LOCAL-00049" summary="fix: change verison of php">
+      <option name="closed" value="true" />
+      <created>1791818503102</created>
+      <option name="number" value="00049" />
+      <option name="presentableId" value="LOCAL-00049" />
+      <option name="project" value="LOCAL" />
+      <updated>1791818503102</updated>
+    </task>
+    <option name="localTasksCounter" value="50" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -700,7 +711,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="feat: use CategoryStory for data loading and rename of Data folder" />
     <MESSAGE value="feat: use CategoryStory for data loading and rename of Data" />
     <MESSAGE value="feat: add category listing and filter views" />
     <MESSAGE value="feat: display category badge and links" />
@@ -725,6 +735,7 @@
     <MESSAGE value="fix: correction of Advertissement" />
     <MESSAGE value="fix: debuging of test" />
     <MESSAGE value="fix: debuging of tests" />
-    <option name="LAST_COMMIT_MESSAGE" value="fix: debuging of tests" />
+    <MESSAGE value="fix: change verison of php" />
+    <option name="LAST_COMMIT_MESSAGE" value="fix: change verison of php" />
   </component>
 </project>
