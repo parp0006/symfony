@@ -10,7 +10,7 @@ parameters:
 
     excludePaths:
         analyse:
-            - tests/_support/_generated (?)
+            - tests/_support/_generated/*
             - tests/bootstrap.php
 
     ignoreErrors:
