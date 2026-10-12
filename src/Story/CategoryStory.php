@@ -16,20 +16,27 @@ class CategoryStory extends Story
 
     public function build(): void
     {
-        $path = $this->projectDir.'/data/category.txt';
-        $names = is_file($path)
-            ? file($path, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES)
-            : false;
+        $names = file(
+            $this->projectDir.'/data/category.txt',
+            FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES
+        );
 
-        if (!$names) {
-            throw new \RuntimeException(sprintf('Aucune catégorie lisible dans "%s".', $path));
+        if (empty($names)) {
+            return;
         }
+
+        $name = array_map('trim', $names);
+        $firstNames = array_shift($name);
+        $this->addState(
+            'category_without_advertisement',
+            CategoryFactory::createOne(['name' => $firstNames]),
+        );
 
         $this->addToPool(
             'categories',
             CategoryFactory::createSequence(
-                array_map(static fn (string $name): array => ['name' => trim($name)], $names)
-            ),
+                array_map(static fn (string $name): array => ['name' => $name], $name)
+            )
         );
     }
 }
