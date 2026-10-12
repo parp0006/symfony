@@ -10,32 +10,26 @@ class CategoryStory extends Story
 {
     public function __construct(
         #[Autowire('%kernel.project_dir%')]
-        private string $projectDir,
+        private readonly string $projectDir,
     ) {
     }
 
     public function build(): void
     {
-        $filePath = $this->projectDir.'/data/category.txt';
+        $path = $this->projectDir.'/data/category.txt';
+        $names = is_file($path)
+            ? file($path, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES)
+            : false;
 
-        if (!file_exists($filePath)) {
-            return;
+        if (!$names) {
+            throw new \RuntimeException(sprintf('Aucune catégorie lisible dans "%s".', $path));
         }
 
-        $lines = file($filePath, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
-
-        if (empty($lines)) {
-            return;
-        }
-
-        $firstName = array_shift($lines);
-        $firstCategory = CategoryFactory::createOne(['name' => $firstName]);
-        $this->addState('category_without_advertisement', $firstCategory);
-
-        $this->addState('categories', static function () use ($lines) {
-            return CategoryFactory::createSequence(
-                array_map(fn ($name) => ['name' => $name], $lines)
-            );
-        });
+        $this->addToPool(
+            'categories',
+            CategoryFactory::createSequence(
+                array_map(static fn (string $name): array => ['name' => trim($name)], $names)
+            ),
+        );
     }
 }
