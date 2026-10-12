@@ -18,59 +18,56 @@ class AdvertisementRepository extends ServiceEntityRepository
         parent::__construct($registry, Advertisement::class);
     }
 
-    public function queryAllOrderedByDateWithCategory(): Query
+    /**
+     * @return Query<int, Advertisement>
+     */
+    public function queryAllOrderedByDateWithCategory(string $search = ''): Query
     {
-        return $this->createQueryBuilder('a')
-            ->leftJoin('a.category', 'c')
+        $queryBuilder = $this->createQueryBuilder('a')
             ->addSelect('c')
-            ->orderBy('a.createdAt', 'DESC')
-            ->getQuery();
+            ->innerJoin('a.category', 'c')
+            ->orderBy('a.createdAt', 'DESC');
+
+        if ('' !== $search) {
+            $queryBuilder
+                ->andWhere('LOWER(a.title) LIKE :search OR LOWER(a.description) LIKE :search')
+                ->setParameter('search', '%'.mb_strtolower($search).'%');
+        }
+
+        /** @var Query<int, Advertisement> $query */
+        $query = $queryBuilder->getQuery();
+
+        return $query;
     }
 
-    public function queryByCategoryWithCategory(Category $category): Query
+    /**
+     * @return Query<int, Advertisement>
+     */
+    public function queryByCategoryOrderedByDateWithCategory(Category $category): Query
     {
-        return $this->createQueryBuilder('a')
+        /** @var Query<int, Advertisement> $query */
+        $query = $this->createQueryBuilder('a')
             ->leftJoin('a.category', 'c')
             ->addSelect('c')
             ->where('a.category = :category')
             ->setParameter('category', $category)
             ->orderBy('a.createdAt', 'DESC')
             ->getQuery();
+
+        return $query;
     }
 
     public function findOneWithCategory(int $id): ?Advertisement
     {
-        return $this->createQueryBuilder('a')
+        /** @var Advertisement|null $advertisement */
+        $advertisement = $this->createQueryBuilder('a')
             ->leftJoin('a.category', 'c')
             ->addSelect('c')
             ->where('a.id = :id')
             ->setParameter('id', $id)
             ->getQuery()
             ->getOneOrNullResult();
+
+        return $advertisement;
     }
-
-    //    /**
-    //     * @return Advertisement[] Returns an array of Advertisement objects
-    //     */
-    //    public function findByExampleField($value): array
-    //    {
-    //        return $this->createQueryBuilder('a')
-    //            ->andWhere('a.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->orderBy('a.id', 'ASC')
-    //            ->setMaxResults(10)
-    //            ->getQuery()
-    //            ->getResult()
-    //        ;
-    //    }
-
-    //    public function findOneBySomeField($value): ?Advertisement
-    //    {
-    //        return $this->createQueryBuilder('a')
-    //            ->andWhere('a.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->getQuery()
-    //            ->getOneOrNullResult()
-    //        ;
-    //    }
 }

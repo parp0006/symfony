@@ -14,29 +14,34 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Attribute\MapQueryParameter;
 use Symfony\Component\Routing\Attribute\Route;
 
-#[Route('/advertisement')]
-class AdvertisementController extends AbstractController
+final class AdvertisementController extends AbstractController
 {
-    #[Route('', name: 'app_advertisement_index', methods: ['GET'])]
+    #[Route('/advertisement', name: 'app_advertisement', methods: ['GET'])]
     public function index(
         AdvertisementRepository $advertisementRepository,
         PaginatorInterface $paginator,
         #[MapQueryParameter] int $page = 1,
+        #[MapQueryParameter] string $search = '',
     ): Response {
-        $query = $advertisementRepository->queryAllOrderedByDateWithCategory();
+        $search = trim($search);
 
         $advertisements = $paginator->paginate(
-            $query,
+            $advertisementRepository->queryAllOrderedByDateWithCategory($search),
             $page,
-            15
+            15,
         );
 
         return $this->render('advertisement/index.html.twig', [
             'advertisements' => $advertisements,
+            'title' => '' === $search ? 'Liste des annonces' : sprintf('Recherche : « %s »', $search),
         ]);
     }
 
-    #[Route('/{id}', name: 'app_advertisement_show', requirements: ['id' => '\d+'], methods: ['GET'])]
+    #[Route(
+        '/advertisement/{id<\d+>}',
+        name: 'app_advertisement_show',
+        methods: ['GET'],
+    )]
     public function show(
         #[MapEntity(expr: 'repository.findOneWithCategory(id)')]
         Advertisement $advertisement,
@@ -46,20 +51,13 @@ class AdvertisementController extends AbstractController
         ]);
     }
 
-    #[Route('/{id}/edit', name: 'app_advertisement_edit', requirements: ['id' => '\d+'], methods: ['GET', 'POST'])]
-    public function edit(
-        #[MapEntity(expr: 'repository.findOneWithCategory(id)')]
-        Advertisement $advertisement,
+    #[Route('/advertisement/new', name: 'app_advertisement_new', methods: ['GET', 'POST'])]
+    public function new(
+        Request $request,
+        EntityManagerInterface $entityManager,
     ): Response {
-        return $this->render('advertisement/edit.html.twig', [
-            'advertisement' => $advertisement,
-        ]);
-    }
-
-    #[Route('/new', name: 'app_advertisement_new', methods: ['GET', 'POST'])]
-    public function new(Request $request, EntityManagerInterface $entityManager): Response
-    {
         $advertisement = new Advertisement();
+
         $form = $this->createForm(AdvertisementType::class, $advertisement);
         $form->handleRequest($request);
 
@@ -67,14 +65,58 @@ class AdvertisementController extends AbstractController
             $entityManager->persist($advertisement);
             $entityManager->flush();
 
-            return $this->redirectToRoute('app_advertisement_show', [
-                'id' => $advertisement->getId(),
-            ], Response::HTTP_SEE_OTHER);
+            return $this->redirectToRoute('app_advertisement');
         }
 
         return $this->render('advertisement/new.html.twig', [
-            'advertisement' => $advertisement,
             'form' => $form,
         ]);
+    }
+
+    #[Route(
+        '/advertisement/{id<\d+>}/edit',
+        name: 'app_advertisement_edit',
+        methods: ['GET', 'POST'],
+    )]
+    public function edit(
+        Request $request,
+        #[MapEntity(expr: 'repository.findOneWithCategory(id)')]
+        Advertisement $advertisement,
+        EntityManagerInterface $entityManager,
+    ): Response {
+        $form = $this->createForm(AdvertisementType::class, $advertisement);
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $entityManager->flush();
+
+            return $this->redirectToRoute('app_advertisement_show', [
+                'id' => $advertisement->getId(),
+            ]);
+        }
+
+        return $this->render('advertisement/edit.html.twig', [
+            'form' => $form,
+            'advertisement' => $advertisement,
+        ]);
+    }
+
+    #[Route(
+        '/advertisement/{id<\d+>}',
+        name: 'app_advertisement_delete',
+        methods: ['POST'],
+    )]
+    public function delete(
+        Request $request,
+        #[MapEntity] Advertisement $advertisement,
+        EntityManagerInterface $entityManager,
+    ): Response {
+        $submittedToken = $request->getPayload()->get('_token');
+        if ($this->isCsrfTokenValid('delete'.$advertisement->getId(), $submittedToken)) {
+            $entityManager->remove($advertisement);
+            $entityManager->flush();
+        }
+
+        return $this->redirectToRoute('app_advertisement');
     }
 }

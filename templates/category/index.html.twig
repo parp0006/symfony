@@ -3,24 +3,22 @@
 {% block title %}Liste des catégories{% endblock %}
 
 {% block body %}
-    <div class="container my-4">
-        <h1 class="mb-4">Toutes les catégories</h1>
+    <h1 class="mb-4">Liste des catégories</h1>
 
-        {% if categories is empty %}
-            <div class="alert alert-info">Aucune catégorie disponible.</div>
+    <div class="list-group">
+        {% for category in categories %}
+            <a href="{{ path('app_category_show', {id: category.id}) }}" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                {{ category.name }}
+                <span class="badge bg-primary rounded-pill">{{ category.advertisements|length }}</span>
+            </a>
         {% else %}
-            <div class="list-group mb-4">
-                {% for category in categories %}
-                    <a href="{{ path('app_category_show', {id: category.id}) }}" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
-                        {{ category.name }}
-                        <span class="badge bg-primary rounded-pill">Voir les annonces</span>
-                    </a>
-                {% endfor %}
+            <div class="list-group-item">
+                <p class="mb-0">Aucune catégorie disponible.</p>
             </div>
+        {% endfor %}
+    </div>
 
-            <div class="d-flex justify-content-center mt-4">
-                {{ knp_pagination_render(categories) }}
-            </div>
-        {% endif %}
+    <div class="navigation d-flex justify-content-center mt-4">
+        {{ knp_pagination_render(categories) }}
     </div>
 {% endblock %}

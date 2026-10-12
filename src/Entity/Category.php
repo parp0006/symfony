@@ -6,7 +6,6 @@ use App\Repository\CategoryRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
-use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: CategoryRepository::class)]
 class Category
@@ -17,9 +16,7 @@ class Category
     private ?int $id = null;
 
     #[ORM\Column(length: 50)]
-    #[Assert\NotBlank(message: 'Le nom de la catégorie ne doit pas être vide.')]
-    #[Assert\Length(max: 50, maxMessage: 'Le nom de la catégorie ne peut pas dépasser {{ limit }} caractères.')]
-    private ?string $name = null;
+    private string $name;
 
     /**
      * @var Collection<int, Advertisement>
@@ -37,7 +34,7 @@ class Category
         return $this->id;
     }
 
-    public function getName(): ?string
+    public function getName(): string
     {
         return $this->name;
     }
@@ -69,12 +66,7 @@ class Category
 
     public function removeAdvertisement(Advertisement $advertisement): static
     {
-        if ($this->advertisements->removeElement($advertisement)) {
-            // set the owning side to null (unless already changed)
-            if ($advertisement->getCategory() === $this) {
-                $advertisement->setCategory(null);
-            }
-        }
+        $this->advertisements->removeElement($advertisement);
 
         return $this;
     }

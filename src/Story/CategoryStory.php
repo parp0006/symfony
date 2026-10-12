@@ -18,25 +18,26 @@ class CategoryStory extends Story
     {
         $names = file(
             $this->projectDir.'/data/category.txt',
-            FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES
+            FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES,
         );
 
-        if (empty($names)) {
+        if (false === $names || [] === $names) {
             return;
         }
 
-        $name = array_map('trim', $names);
-        $firstNames = array_shift($name);
+        $names = array_map('trim', $names);
+
+        $firstName = array_shift($names);
         $this->addState(
             'category_without_advertisement',
-            CategoryFactory::createOne(['name' => $firstNames]),
+            CategoryFactory::createOne(['name' => $firstName]),
         );
 
         $this->addToPool(
             'categories',
             CategoryFactory::createSequence(
-                array_map(static fn (string $name): array => ['name' => $name], $name)
-            )
+                array_map(static fn (string $name): array => ['name' => $name], $names),
+            ),
         );
     }
 }

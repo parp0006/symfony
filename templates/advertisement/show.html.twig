@@ -1,28 +1,56 @@
 {% extends 'base.html.twig' %}
 
+{% block title %}{{ advertisement.title }}{% endblock %}
+
 {% block body %}
-    <div class="container my-4">
-        <h1>{{ advertisement.title }}</h1>
+    <div class="card">
+        <div class="card-body">
+            <h1 class="card-title">{{ advertisement.title }}</h1>
 
-        <p class="text-muted">Créée le : {{ advertisement.createdAt|date('d/m/Y H:i') }}</p>
+            {% if advertisement.category is not null %}
+                <div class="mb-3">
+                    <a href="{{ path('app_category_show', {id: advertisement.category.id}) }}" class="badge bg-secondary text-decoration-none fs-6">
+                        {{ advertisement.category.name }}
+                    </a>
+                </div>
+            {% endif %}
 
-        {% if advertisement.category %}
-            <p>
-                Catégorie :
-                <a href="{{ path('app_category_show', {id: advertisement.category.id}) }}" class="badge bg-primary text-decoration-none">
-                    {{ advertisement.category.name }}
-                </a>
+            <p class="card-text">
+                {{ advertisement.description }}
             </p>
-        {% endif %}
 
-        <div class="card my-3">
-            <div class="card-body">
-                <p class="card-text">{{ advertisement.description }}</p>
-                <p class="fw-bold">Prix : {{ advertisement.price }} €</p>
-                <p class="text-secondary">Localisation : {{ advertisement.location }}</p>
+            <div class="row">
+                <div class="col-md-6">
+                    <p>
+                        <strong>Prix :</strong>
+                        {{ advertisement.price }} €
+                    </p>
+                </div>
+
+                <div class="col-md-6">
+                    <p>
+                        <strong>Localisation :</strong>
+                        {{ advertisement.location }}
+                    </p>
+                </div>
+            </div>
+
+            <p class="text-muted">
+                Créée le {{ advertisement.createdAt|date('d/m/Y H:i') }}
+            </p>
+
+            <div class="d-flex gap-2 mt-3">
+                <a href="{{ path('app_advertisement_edit', {id: advertisement.id}) }}" class="btn btn-primary">
+                    Éditer
+                </a>
+
+                <form method="post" action="{{ path('app_advertisement_delete', {id: advertisement.id}) }}" onsubmit="return confirm('Voulez-vous vraiment supprimer cette annonce ?');">
+                    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ advertisement.id) }}">
+                    <button type="submit" class="btn btn-danger">
+                        Supprimer
+                    </button>
+                </form>
             </div>
         </div>
-
-        <a href="{{ path('app_advertisement_index') }}" class="btn btn-secondary">Retour à la liste</a>
     </div>
 {% endblock %}

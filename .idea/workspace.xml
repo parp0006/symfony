@@ -6,14 +6,28 @@
   <component name="ChangeListManager">
     <list default="true" id="464bb54e-785a-4ce0-be6d-862b5b4ec2d4" name="Changes" comment="fix: correction of Advertissement">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/composer.json" beforeDir="false" afterPath="$PROJECT_DIR$/composer.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/Controller/AdvertisementController.php" beforeDir="false" afterPath="$PROJECT_DIR$/src/Controller/AdvertisementController.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Controller/CategoryController.php" beforeDir="false" afterPath="$PROJECT_DIR$/src/Controller/CategoryController.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Controller/HomeController.php" beforeDir="false" afterPath="$PROJECT_DIR$/src/Controller/HomeController.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/DataFixtures/CategoryFixtures.php" beforeDir="false" afterPath="$PROJECT_DIR$/src/DataFixtures/CategoryFixtures.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Entity/Advertisement.php" beforeDir="false" afterPath="$PROJECT_DIR$/src/Entity/Advertisement.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Entity/Category.php" beforeDir="false" afterPath="$PROJECT_DIR$/src/Entity/Category.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Factory/AdvertisementFactory.php" beforeDir="false" afterPath="$PROJECT_DIR$/src/Factory/AdvertisementFactory.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Factory/CategoryFactory.php" beforeDir="false" afterPath="$PROJECT_DIR$/src/Factory/CategoryFactory.php" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/Form/AdvertisementType.php" beforeDir="false" afterPath="$PROJECT_DIR$/src/Form/AdvertisementType.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Repository/AdvertisementRepository.php" beforeDir="false" afterPath="$PROJECT_DIR$/src/Repository/AdvertisementRepository.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Repository/CategoryRepository.php" beforeDir="false" afterPath="$PROJECT_DIR$/src/Repository/CategoryRepository.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Story/CategoryStory.php" beforeDir="false" afterPath="$PROJECT_DIR$/src/Story/CategoryStory.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/advertisement/_delete_form.html.twig" beforeDir="false" afterPath="$PROJECT_DIR$/templates/advertisement/_delete_form.html.twig" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/advertisement/_form.html.twig" beforeDir="false" afterPath="$PROJECT_DIR$/templates/advertisement/_form.html.twig" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/templates/advertisement/_list.html.twig" beforeDir="false" afterPath="$PROJECT_DIR$/templates/advertisement/_list.html.twig" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/advertisement/edit.html.twig" beforeDir="false" afterPath="$PROJECT_DIR$/templates/advertisement/edit.html.twig" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/templates/advertisement/index.html.twig" beforeDir="false" afterPath="$PROJECT_DIR$/templates/advertisement/index.html.twig" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/templates/advertisement/new.html.twig" beforeDir="false" afterPath="$PROJECT_DIR$/templates/advertisement/new.html.twig" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/templates/advertisement/show.html.twig" beforeDir="false" afterPath="$PROJECT_DIR$/templates/advertisement/show.html.twig" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/templates/base.html.twig" beforeDir="false" afterPath="$PROJECT_DIR$/templates/base.html.twig" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/category/index.html.twig" beforeDir="false" afterPath="$PROJECT_DIR$/templates/category/index.html.twig" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/category/show.html.twig" beforeDir="false" afterPath="$PROJECT_DIR$/templates/category/show.html.twig" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -673,7 +687,15 @@
       <option name="project" value="LOCAL" />
       <updated>1791815661779</updated>
     </task>
-    <option name="localTasksCounter" value="47" />
+    <task id="LOCAL-00047" summary="fix: correction of Advertissement">
+      <option name="closed" value="true" />
+      <created>1791816644468</created>
+      <option name="number" value="00047" />
+      <option name="presentableId" value="LOCAL-00047" />
+      <option name="project" value="LOCAL" />
+      <updated>1791816644468</updated>
+    </task>
+    <option name="localTasksCounter" value="48" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">

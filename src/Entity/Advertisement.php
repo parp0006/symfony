@@ -17,44 +17,47 @@ class Advertisement
     private ?int $id = null;
 
     #[ORM\Column(length: 100)]
-    #[Assert\NotBlank(message: 'Le titre ne doit pas être vide.')]
-    #[Assert\Length(min: 10, max: 100, minMessage: 'Le titre doit faire au moins {{ limit }} caractères.', maxMessage: 'Le titre ne peut pas dépasser {{ limit }} caractères.')]
-    private ?string $title = null;
+    #[Assert\NotBlank]
+    #[Assert\Length(min: 10, max: 100)]
+    private string $title;
 
     #[ORM\Column(type: Types::TEXT)]
-    #[Assert\NotBlank(message: 'La description ne doit pas être vide.')]
-    #[Assert\Length(min: 20, max: 1000, minMessage: 'La description doit faire au moins {{ limit }} caractères.', maxMessage: 'La description ne peut pas dépasser {{ limit }} caractères.')]
-    private ?string $description = null;
+    #[Assert\NotBlank]
+    #[Assert\Length(min: 20, max: 1000)]
+    private string $description;
 
     #[ORM\Column]
-    #[Assert\NotNull(message: 'Le prix est obligatoire.')]
-    #[Assert\PositiveOrZero(message: 'Le prix doit être positif ou égal à zéro.')]
-    private ?int $price = null;
-
-    #[ORM\Column(length: 100)]
-    #[Assert\NotBlank(message: 'La localisation ne doit pas être vide.')]
-    #[Assert\Length(min: 2, max: 100, minMessage: 'La localisation doit faire au moins {{ limit }} caractères.', maxMessage: 'La localisation ne peut pas dépasser {{ limit }} caractères.')]
-    private ?string $location = null;
+    #[Assert\NotNull]
+    #[Assert\PositiveOrZero]
+    private int $price;
 
     #[ORM\Column(type: Types::DATETIME_IMMUTABLE)]
     #[Gedmo\Timestampable(on: 'create')]
-    private ?\DateTimeImmutable $createdAt = null;
+    private \DateTimeImmutable $createdAt;
 
     #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
-    #[Gedmo\Timestampable(on: 'update')]
+    #[Gedmo\Timestampable(
+        on: 'change',
+        field: ['title', 'description', 'price', 'location']
+    )]
     private ?\DateTimeImmutable $updatedAt = null;
+
+    #[ORM\Column(length: 100)]
+    #[Assert\NotBlank]
+    #[Assert\Length(min: 2, max: 100)]
+    private string $location;
 
     #[ORM\ManyToOne(inversedBy: 'advertisements')]
     #[ORM\JoinColumn(nullable: false)]
-    #[Assert\NotNull(message: 'La catégorie est obligatoire.')]
-    private ?Category $category = null;
+    #[Assert\NotNull]
+    private Category $category;
 
     public function getId(): ?int
     {
         return $this->id;
     }
 
-    public function getTitle(): ?string
+    public function getTitle(): string
     {
         return $this->title;
     }
@@ -66,7 +69,7 @@ class Advertisement
         return $this;
     }
 
-    public function getDescription(): ?string
+    public function getDescription(): string
     {
         return $this->description;
     }
@@ -78,7 +81,7 @@ class Advertisement
         return $this;
     }
 
-    public function getPrice(): ?int
+    public function getPrice(): int
     {
         return $this->price;
     }
@@ -90,19 +93,7 @@ class Advertisement
         return $this;
     }
 
-    public function getLocation(): ?string
-    {
-        return $this->location;
-    }
-
-    public function setLocation(string $location): static
-    {
-        $this->location = $location;
-
-        return $this;
-    }
-
-    public function getCreatedAt(): ?\DateTimeImmutable
+    public function getCreatedAt(): \DateTimeImmutable
     {
         return $this->createdAt;
     }
@@ -126,12 +117,24 @@ class Advertisement
         return $this;
     }
 
-    public function getCategory(): ?Category
+    public function getLocation(): string
+    {
+        return $this->location;
+    }
+
+    public function setLocation(string $location): static
+    {
+        $this->location = $location;
+
+        return $this;
+    }
+
+    public function getCategory(): Category
     {
         return $this->category;
     }
 
-    public function setCategory(?Category $category): static
+    public function setCategory(Category $category): static
     {
         $this->category = $category;
 

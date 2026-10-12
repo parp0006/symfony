@@ -31,16 +31,18 @@ final class AdvertisementFactory extends PersistentObjectFactory
      * @todo add your default values here
      */
     #[\Override]
-    protected function defaults(): array
+    protected function defaults(): array|callable
     {
-        return [
-            'createdAt' => \DateTimeImmutable::createFromInterface(self::faker()->dateTimeBetween('-2 months', 'now')),
+        return static fn (): array => [
+            'category' => CategoryFactory::randomOrCreate(),
+            'createdAt' => \DateTimeImmutable::createFromMutable(
+                self::faker()->dateTimeBetween('-2 months', 'now')
+            ),
             'description' => self::faker()->text(500),
             'location' => self::faker()->city(),
             'price' => self::faker()->numberBetween(0, 1500),
             'title' => self::faker()->text(100),
             'updatedAt' => null,
-            'category' => CategoryFactory::random(),
         ];
     }
 

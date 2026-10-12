@@ -1,22 +1,35 @@
+<h1 class="mb-4">{{ title|default('Liste des annonces') }}</h1>
+
 <div class="list-group">
     {% for advertisement in advertisements %}
-        <div class="list-group-item d-flex justify-content-between align-items-center">
+        <div class="list-group-item d-flex justify-content-between align-items-center advertisement-item">
             <div>
                 <h5 class="mb-1">
-                    <a href="{{ path('app_advertisement_show', {id: advertisement.id}) }}" class="text-decoration-none">
+                    <a href="{{ path('app_advertisement_show', {id: advertisement.id}) }}" class="text-decoration-none text-dark">
                         {{ advertisement.title }}
                     </a>
                 </h5>
-                <small class="text-muted">{{ advertisement.location }} - {{ advertisement.price }} €</small>
+
+                {% if advertisement.category is defined and advertisement.category is not null %}
+                    <a href="{{ path('app_category_show', {id: advertisement.category.id}) }}" class="badge bg-secondary text-decoration-none">
+                        {{ advertisement.category.name }}
+                    </a>
+                {% else %}
+                    <span class="badge bg-warning text-dark">Sans catégorie</span>
+                {% endif %}
             </div>
 
-            {% if advertisement.category %}
-                <a href="{{ path('app_category_show', {id: advertisement.category.id}) }}" class="badge bg-secondary text-decoration-none">
-                    {{ advertisement.category.name }}
-                </a>
+            {% if advertisement.createdAt is defined and advertisement.createdAt is not null %}
+                <small class="text-muted">{{ advertisement.createdAt|date('d/m/Y H:i') }}</small>
             {% endif %}
         </div>
     {% else %}
-        <p class="alert alert-info">Aucune annonce trouvée.</p>
+        <div class="list-group-item">
+            <p class="mb-0">Aucune annonce trouvée.</p>
+        </div>
     {% endfor %}
+</div>
+
+<div class="navigation d-flex justify-content-center mt-4">
+    {{ knp_pagination_render(advertisements) }}
 </div>

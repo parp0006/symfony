@@ -31,10 +31,10 @@ final class CategoryFactory extends PersistentObjectFactory
      * @todo add your default values here
      */
     #[\Override]
-    protected function defaults(): array
+    protected function defaults(): array|callable
     {
         return [
-            'name' => self::faker()->word(),
+            'name' => self::faker()->text(50),
         ];
     }
 

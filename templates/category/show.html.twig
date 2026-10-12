@@ -1,19 +1,16 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Annonces de la catégorie : {{ category.name }}{% endblock %}
+{% block title %}Catégorie : {{ category.name }}{% endblock %}
 
 {% block body %}
-    <div class="container my-4">
-        <nav aria-label="breadcrumb" class="mb-3">
-            <ol class="breadcrumb">
-                <li class="breadcrumb-item"><a href="{{ path('app_category_index') }}">Catégories</a></li>
-                <li class="breadcrumb-item active" aria-current="page">{{ category.name }}</li>
-            </ol>
-        </nav>
+    {{ include('advertisement/_list.html.twig', {
+        title: 'Annonces de la catégorie "' ~ category.name ~ '"',
+        advertisements: advertisements,
+    }) }}
 
-        {{ include('advertisement/_list.html.twig', {
-            title: 'Annonces pour la catégorie : ' ~ category.name,
-            advertisements: advertisements,
-        }) }}
+    <div class="mt-4">
+        <a href="{{ path('app_category_index') }}" class="btn btn-link ps-0">
+            Retour à la liste des catégories
+        </a>
     </div>
 {% endblock %}
