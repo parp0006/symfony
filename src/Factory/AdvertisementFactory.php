@@ -34,7 +34,7 @@ final class AdvertisementFactory extends PersistentObjectFactory
     protected function defaults(): array
     {
         return [
-            'createdAt' => self::faker()->dateTimeBetween('-2 months', 'now'),
+            'createdAt' => \DateTimeImmutable::createFromInterface(self::faker()->dateTimeBetween('-2 months', 'now')),
             'description' => self::faker()->text(500),
             'location' => self::faker()->city(),
             'price' => self::faker()->numberBetween(0, 1500),
