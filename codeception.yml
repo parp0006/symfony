@@ -2,7 +2,7 @@
 paths:
     tests: tests
     output: tests/_output
-    data: tests/Support/Data
+    data: tests/Support/data
     support: tests/Support
     envs: tests/_envs
 

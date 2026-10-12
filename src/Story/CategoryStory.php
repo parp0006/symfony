@@ -9,7 +9,7 @@ class CategoryStory extends Story
 {
     public function build(): void
     {
-        $filePath = __DIR__.'/../../Data/category.txt';
+        $filePath = __DIR__.'/../../data/category.txt';
 
         if (!file_exists($filePath)) {
             return;
