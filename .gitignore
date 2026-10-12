@@ -32,3 +32,5 @@ phpstan.neon
 /.twig-cs-fixer.cache
 ###< vincentlanglet/twig-cs-fixer ###
 /config/reference.php
+
+/.idea
