@@ -4,31 +4,7 @@
     <option name="selectedModelId" value="auto" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="464bb54e-785a-4ce0-be6d-862b5b4ec2d4" name="Changes" comment="fix: correction of Advertissement">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Controller/AdvertisementController.php" beforeDir="false" afterPath="$PROJECT_DIR$/src/Controller/AdvertisementController.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Controller/CategoryController.php" beforeDir="false" afterPath="$PROJECT_DIR$/src/Controller/CategoryController.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Controller/HomeController.php" beforeDir="false" afterPath="$PROJECT_DIR$/src/Controller/HomeController.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/DataFixtures/CategoryFixtures.php" beforeDir="false" afterPath="$PROJECT_DIR$/src/DataFixtures/CategoryFixtures.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Entity/Advertisement.php" beforeDir="false" afterPath="$PROJECT_DIR$/src/Entity/Advertisement.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Entity/Category.php" beforeDir="false" afterPath="$PROJECT_DIR$/src/Entity/Category.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Factory/AdvertisementFactory.php" beforeDir="false" afterPath="$PROJECT_DIR$/src/Factory/AdvertisementFactory.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Factory/CategoryFactory.php" beforeDir="false" afterPath="$PROJECT_DIR$/src/Factory/CategoryFactory.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Form/AdvertisementType.php" beforeDir="false" afterPath="$PROJECT_DIR$/src/Form/AdvertisementType.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Repository/AdvertisementRepository.php" beforeDir="false" afterPath="$PROJECT_DIR$/src/Repository/AdvertisementRepository.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Repository/CategoryRepository.php" beforeDir="false" afterPath="$PROJECT_DIR$/src/Repository/CategoryRepository.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Story/CategoryStory.php" beforeDir="false" afterPath="$PROJECT_DIR$/src/Story/CategoryStory.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/templates/advertisement/_delete_form.html.twig" beforeDir="false" afterPath="$PROJECT_DIR$/templates/advertisement/_delete_form.html.twig" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/templates/advertisement/_form.html.twig" beforeDir="false" afterPath="$PROJECT_DIR$/templates/advertisement/_form.html.twig" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/templates/advertisement/_list.html.twig" beforeDir="false" afterPath="$PROJECT_DIR$/templates/advertisement/_list.html.twig" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/templates/advertisement/edit.html.twig" beforeDir="false" afterPath="$PROJECT_DIR$/templates/advertisement/edit.html.twig" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/templates/advertisement/index.html.twig" beforeDir="false" afterPath="$PROJECT_DIR$/templates/advertisement/index.html.twig" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/templates/advertisement/new.html.twig" beforeDir="false" afterPath="$PROJECT_DIR$/templates/advertisement/new.html.twig" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/templates/advertisement/show.html.twig" beforeDir="false" afterPath="$PROJECT_DIR$/templates/advertisement/show.html.twig" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/templates/base.html.twig" beforeDir="false" afterPath="$PROJECT_DIR$/templates/base.html.twig" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/templates/category/index.html.twig" beforeDir="false" afterPath="$PROJECT_DIR$/templates/category/index.html.twig" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/templates/category/show.html.twig" beforeDir="false" afterPath="$PROJECT_DIR$/templates/category/show.html.twig" afterDir="false" />
-    </list>
+    <list default="true" id="464bb54e-785a-4ce0-be6d-862b5b4ec2d4" name="Changes" comment="fix: debuging of tests" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -695,7 +671,15 @@
       <option name="project" value="LOCAL" />
       <updated>1791816644468</updated>
     </task>
-    <option name="localTasksCounter" value="48" />
+    <task id="LOCAL-00048" summary="fix: debuging of tests">
+      <option name="closed" value="true" />
+      <created>1791817863866</created>
+      <option name="number" value="00048" />
+      <option name="presentableId" value="LOCAL-00048" />
+      <option name="project" value="LOCAL" />
+      <updated>1791817863866</updated>
+    </task>
+    <option name="localTasksCounter" value="49" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -716,8 +700,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="feat: add relation to advertisement and import fixture data from file" />
-    <MESSAGE value="feat: add relation to advertisement and import fixture data" />
     <MESSAGE value="feat: use CategoryStory for data loading and rename of Data folder" />
     <MESSAGE value="feat: use CategoryStory for data loading and rename of Data" />
     <MESSAGE value="feat: add category listing and filter views" />
@@ -741,6 +723,8 @@
     <MESSAGE value="fix: refactor folder named Data to data" />
     <MESSAGE value="fix: correct creation of table category" />
     <MESSAGE value="fix: correction of Advertissement" />
-    <option name="LAST_COMMIT_MESSAGE" value="fix: correction of Advertissement" />
+    <MESSAGE value="fix: debuging of test" />
+    <MESSAGE value="fix: debuging of tests" />
+    <option name="LAST_COMMIT_MESSAGE" value="fix: debuging of tests" />
   </component>
 </project>
