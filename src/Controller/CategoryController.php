@@ -40,7 +40,8 @@ class CategoryController extends AbstractController
         PaginatorInterface $paginator,
         #[MapQueryParameter] int $page = 1,
     ): Response {
-        $query = $advertisementRepository->queryByCategory($category);
+        $query = $advertisementRepository->queryByCategoryWithCategory($category);
+
         $advertisements = $paginator->paginate(
             $query,
             $page,

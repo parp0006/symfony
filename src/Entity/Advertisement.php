@@ -36,11 +36,11 @@ class Advertisement
     #[Assert\Length(min: 2, max: 100, minMessage: 'La localisation doit faire au moins {{ limit }} caractères.', maxMessage: 'La localisation ne peut pas dépasser {{ limit }} caractères.')]
     private ?string $location = null;
 
-    #[ORM\Column(type: Types::DATETIME_MUTABLE)]
+    #[ORM\Column(type: Types::DATETIME_IMMUTABLE)]
     #[Gedmo\Timestampable(on: 'create')]
     private ?\DateTimeInterface $createdAt = null;
 
-    #[ORM\Column(type: Types::DATETIME_MUTABLE, nullable: true)]
+    #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
     #[Gedmo\Timestampable(on: 'update')]
     private ?\DateTimeInterface $updatedAt = null;
 

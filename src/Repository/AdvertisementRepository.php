@@ -27,16 +27,18 @@ class AdvertisementRepository extends ServiceEntityRepository
             ->getQuery();
     }
 
-    public function queryByCategory(Category $category): Query
+    public function queryByCategoryWithCategory(Category $category): Query
     {
         return $this->createQueryBuilder('a')
+            ->leftJoin('a.category', 'c')
+            ->addSelect('c')
             ->andWhere('a.category = :category')
             ->setParameter('category', $category)
             ->orderBy('a.createdAt', 'DESC')
             ->getQuery();
     }
 
-    public function findOneWithCategory(int $id): ?Advertisement
+    public function findWithCategory(int $id): ?Advertisement
     {
         return $this->createQueryBuilder('a')
             ->leftJoin('a.category', 'c')
