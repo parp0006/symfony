@@ -27,7 +27,9 @@ class AvailabilityCest
     {
         return [
             ['url' => '/'],
-            ['url' => '/new'],
+            ['url' => '/advertisement'],
+            ['url' => '/advertisement/new'],
+            ['url' => '/category'],
         ];
     }
 }

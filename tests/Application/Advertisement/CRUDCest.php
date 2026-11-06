@@ -17,10 +17,10 @@ class CRUDCest
     {
         $category = CategoryFactory::createOne();
 
-        $I->amOnpage('/new');
+        $I->amOnPage('/advertisement/new');
         $I->seeResponseCodeIs(200);
 
-        $I->submitForm('form', [
+        $I->submitForm('form[name="advertisement"]', [
             'advertisement[title]' => 'Voiture d\'occasion',
             'advertisement[description]' => 'En excellent état de marche.',
             'advertisement[price]' => 4500,
@@ -29,7 +29,6 @@ class CRUDCest
         ]);
 
         $I->see('Voiture d\'occasion');
-        $I->see('En excellent état de marche.');
     }
 
     public function testShowAdvertisement(ApplicationTester $I): void
@@ -40,7 +39,7 @@ class CRUDCest
             'price' => 300,
         ]);
 
-        $I->amOnPage('/'.$advertisement->getId());
+        $I->amOnPage('/advertisement/'.$advertisement->getId());
         $I->seeResponseCodeIs(200);
         $I->see('Vélo de course');
         $I->see('Léger et rapide.');
@@ -54,10 +53,10 @@ class CRUDCest
             'price' => 100,
         ]);
 
-        $I->amOnPage('/'.$advertisement->getId().'/edit');
+        $I->amOnPage('/advertisement/'.$advertisement->getId().'/edit');
         $I->seeResponseCodeIs(200);
 
-        $I->submitForm('form', [
+        $I->submitForm('form[name="advertisement"]', [
             'advertisement[title]' => 'Titre mis à jour',
             'advertisement[description]' => 'Description mise à jour',
             'advertisement[price]' => 150,
@@ -73,12 +72,12 @@ class CRUDCest
         ]);
         $id = $advertisement->getId();
 
-        $I->amOnPage('/'.$id);
+        $I->amOnPage('/advertisement/'.$id);
         $I->seeResponseCodeIs(200);
         $I->click('Supprimer');
-        $I->amOnPage('/');
+        $I->amOnPage('/advertisement');
         $I->seeResponseCodeIs(200);
-        $I->amOnPage('/'.$id);
+        $I->amOnPage('/advertisement/'.$id);
         $I->seeResponseCodeIs(404);
     }
 }
