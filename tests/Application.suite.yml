@@ -3,3 +3,6 @@ modules:
     enabled:
         - Asserts
         - Symfony
+        - Doctrine:
+              depends: Symfony
+        - App\Tests\Support\Helper\EntityManagerReset

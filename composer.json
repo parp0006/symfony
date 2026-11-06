@@ -118,7 +118,8 @@
         ],
         "test:codeception": [
             "php vendor/bin/codecept clean",
-            "rm -f var/data_test.db",
+            "php bin/console doctrine:database:drop --force --if-exists --env=test",
+            "php bin/console doctrine:database:create --env=test",
             "php bin/console doctrine:schema:create --env=test",
             "php vendor/bin/codecept run --group available",
             "php vendor/bin/codecept run --skip-group available"

@@ -20,7 +20,7 @@
             </div>
 
             {% if advertisement.createdAt is defined and advertisement.createdAt is not null %}
-                <small class="text-muted">{{ advertisement.createdAt|date('d/m/Y H:i') }}</small>
+                <small class="text-muted">{{ advertisement.createdAt|date }}</small>
             {% endif %}
         </div>
     {% else %}

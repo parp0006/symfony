@@ -34,3 +34,5 @@ phpstan.neon
 /config/reference.php
 
 /.idea
+/.idea/
+/tests/Support/_generated/

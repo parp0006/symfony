@@ -36,20 +36,14 @@
             </div>
 
             <p class="text-muted">
-                Créée le {{ advertisement.createdAt|date('d/m/Y H:i') }}
+                Créée le {{ advertisement.createdAt|date }}
             </p>
 
             <div class="d-flex gap-2 mt-3">
                 <a href="{{ path('app_advertisement_edit', {id: advertisement.id}) }}" class="btn btn-primary">
                     Éditer
                 </a>
-
-                <form method="post" action="{{ path('app_advertisement_delete', {id: advertisement.id}) }}" onsubmit="return confirm('Voulez-vous vraiment supprimer cette annonce ?');">
-                    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ advertisement.id) }}">
-                    <button type="submit" class="btn btn-danger">
-                        Supprimer
-                    </button>
-                </form>
+                {{ include('advertisement/_delete_form.html.twig') }}
             </div>
         </div>
     </div>
