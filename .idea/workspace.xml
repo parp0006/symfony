@@ -4,7 +4,19 @@
     <option name="selectedModelId" value="auto" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="464bb54e-785a-4ce0-be6d-862b5b4ec2d4" name="Changes" comment="fix: config" />
+    <list default="true" id="464bb54e-785a-4ce0-be6d-862b5b4ec2d4" name="Changes" comment="fix: config">
+      <change beforePath="$PROJECT_DIR$/.idea/codeception.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/codeception.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/dataSources/data_sources_history.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/dataSources/data_sources_history.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/codeception.yml" beforeDir="false" afterPath="$PROJECT_DIR$/codeception.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/composer.json" beforeDir="false" afterPath="$PROJECT_DIR$/composer.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/phpstan.dist.neon" beforeDir="false" afterPath="$PROJECT_DIR$/phpstan.dist.neon" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/Application/Advertisement/CRUDCest.php" beforeDir="false" afterPath="$PROJECT_DIR$/tests/Application/Advertisement/CRUDCest.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/Application/Advertisement/ListCest.php" beforeDir="false" afterPath="$PROJECT_DIR$/tests/Application/Advertisement/ListCest.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/Application/AvailabilityCest.php" beforeDir="false" afterPath="$PROJECT_DIR$/tests/Application/AvailabilityCest.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/Support/ApplicationTester.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/Support/_generated/ApplicationTesterActions.php" beforeDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -294,6 +306,7 @@
       <workItem from="1788791984511" duration="6333000" />
       <workItem from="1789385206228" duration="14812000" />
       <workItem from="1791200807681" duration="15097000" />
+      <workItem from="1793968442593" duration="4100000" />
     </task>
     <task id="LOCAL-00002" summary="add reamde.md">
       <option name="closed" value="true" />

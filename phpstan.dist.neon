@@ -10,10 +10,9 @@ parameters:
 
     excludePaths:
         analyse:
-            - tests/_support/_generated/*
-            - tests/bootstrap.php
+            - tests/Support/_generated
 
     ignoreErrors:
         -
-            identifier: missingType.iterableValue
-            path: tests/Application/AvailabilityCest.php
+            identifier: function.alreadyNarrowedType
+            path: tests/bootstrap.php

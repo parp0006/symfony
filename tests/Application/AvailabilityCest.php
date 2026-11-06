@@ -2,6 +2,7 @@
 
 namespace App\Tests\Application;
 
+use App\Tests\Support\ApplicationTester;
 use Codeception\Example;
 
 class AvailabilityCest
@@ -13,7 +14,7 @@ class AvailabilityCest
      *
      * @param Example<array{url: string}> $example
      */
-    public function pageIsAvailable(\ApplicationTester $I, Example $example): void
+    public function pageIsAvailable(ApplicationTester $I, Example $example): void
     {
         $I->amOnPage($example['url']);
         $I->seeResponseCodeIsSuccessful();

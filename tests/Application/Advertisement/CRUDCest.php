@@ -4,19 +4,20 @@ namespace App\Tests\Application\Advertisement;
 
 use App\Factory\AdvertisementFactory;
 use App\Factory\CategoryFactory;
+use App\Tests\Support\ApplicationTester;
 
 class CRUDCest
 {
-    public function _before(\ApplicationTester $I): void
+    public function _before(ApplicationTester $I): void
     {
         AdvertisementFactory::repository()->truncate();
     }
 
-    public function testCreateAdvertisement(\ApplicationTester $I): void
+    public function testCreateAdvertisement(ApplicationTester $I): void
     {
         $category = CategoryFactory::createOne();
 
-        $I->amOnPage('/new');
+        $I->amOnpage('/new');
         $I->seeResponseCodeIs(200);
 
         $I->submitForm('form', [
@@ -31,7 +32,7 @@ class CRUDCest
         $I->see('En excellent état de marche.');
     }
 
-    public function testShowAdvertisement(\ApplicationTester $I): void
+    public function testShowAdvertisement(ApplicationTester $I): void
     {
         $advertisement = AdvertisementFactory::createOne([
             'title' => 'Vélo de course',
@@ -45,7 +46,7 @@ class CRUDCest
         $I->see('Léger et rapide.');
     }
 
-    public function testEditAdvertisement(\ApplicationTester $I): void
+    public function testEditAdvertisement(ApplicationTester $I): void
     {
         $advertisement = AdvertisementFactory::createOne([
             'title' => 'Ancien titre',
@@ -65,7 +66,7 @@ class CRUDCest
         $I->see('Titre mis à jour');
     }
 
-    public function testDeleteAdvertisement(\ApplicationTester $I): void
+    public function testDeleteAdvertisement(ApplicationTester $I): void
     {
         $advertisement = AdvertisementFactory::createOne([
             'title' => 'Annonce à supprimer',
