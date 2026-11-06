@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "bfcb026e75dccb2e59f7c5fb0516dbe7",
+    "content-hash": "ecd6a2bed44e91d568013ac6e72e84ec",
     "packages": [
         {
             "name": "composer/semver",
@@ -9717,36 +9717,34 @@
             "time": "2025-12-23T21:16:13+00:00"
         },
         {
-            "name": "codeception/module-doctrine2",
-            "version": "3.0.4",
+            "name": "codeception/module-doctrine",
+            "version": "3.3.1",
             "source": {
                 "type": "git",
-                "url": "https://github.com/Codeception/module-doctrine2.git",
-                "reference": "1afdd3b6113a6e724ec8f83ce8d30737c4d28fb3"
+                "url": "https://github.com/Codeception/module-doctrine.git",
+                "reference": "8d5fb10e1ce31725a6c25f8cb1116161f84af942"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Codeception/module-doctrine2/zipball/1afdd3b6113a6e724ec8f83ce8d30737c4d28fb3",
-                "reference": "1afdd3b6113a6e724ec8f83ce8d30737c4d28fb3",
+                "url": "https://api.github.com/repos/Codeception/module-doctrine/zipball/8d5fb10e1ce31725a6c25f8cb1116161f84af942",
+                "reference": "8d5fb10e1ce31725a6c25f8cb1116161f84af942",
                 "shasum": ""
             },
             "require": {
-                "codeception/codeception": "^5.0.0-alpha2",
+                "codeception/codeception": "^5.1",
                 "ext-json": "*",
                 "ext-pdo": "*",
-                "php": "^8.0"
-            },
-            "conflict": {
-                "codeception/codeception": "<5.0"
+                "php": "^8.2"
             },
             "require-dev": {
-                "codeception/stub": "^4.0",
-                "doctrine/annotations": "^1.13",
-                "doctrine/data-fixtures": "^1.5",
-                "doctrine/orm": "^2.10",
-                "phpstan/phpstan": "^1.0",
-                "ramsey/uuid-doctrine": "^1.6",
-                "symfony/cache": "^4.4 || ^5.4 || ^6.0"
+                "codeception/stub": "^4.1.3",
+                "doctrine/annotations": "^2.0.1",
+                "doctrine/data-fixtures": "^1.8.1 || ^2.0.2",
+                "doctrine/orm": "^2.14 || ^3.0",
+                "phpstan/phpstan": "^2.2",
+                "symfony/cache": "^5.4.35 || ^6.4.3 || ^7.0",
+                "symfony/doctrine-bridge": "^5.4.35 || ^6.4.3 || ^7.0",
+                "symfony/uid": "^5.4.35 || ^6.4.3 || ^7.0"
             },
             "type": "library",
             "autoload": {
@@ -9766,18 +9764,17 @@
                     "name": "Alex Kunin"
                 }
             ],
-            "description": "Doctrine2 module for Codeception",
+            "description": "Doctrine module for Codeception",
             "homepage": "https://codeception.com/",
             "keywords": [
                 "codeception",
-                "doctrine2"
+                "doctrine"
             ],
             "support": {
-                "issues": "https://github.com/Codeception/module-doctrine2/issues",
-                "source": "https://github.com/Codeception/module-doctrine2/tree/3.0.4"
+                "issues": "https://github.com/Codeception/module-doctrine/issues",
+                "source": "https://github.com/Codeception/module-doctrine/tree/3.3.1"
             },
-            "abandoned": "codeception/module-doctrine",
-            "time": "2024-04-04T16:30:30+00:00"
+            "time": "2026-11-02T13:22:01+00:00"
         },
         {
             "name": "codeception/module-symfony",

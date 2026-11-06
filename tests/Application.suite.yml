@@ -5,4 +5,5 @@ modules:
         - Symfony
         - Doctrine:
               depends: Symfony
-        - App\Tests\Support\Helper\EntityManagerReset
+        - App\Tests\Support\Helper\EntityManagerReset:
+              depends: Symfony
