@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+namespace App\Tests\Support;
+
 /**
  * Inherited Methods.
  *
@@ -18,7 +20,7 @@ declare(strict_types=1);
  *
  * @SuppressWarnings(PHPMD)
  */
-class ApplicationTester extends Codeception\Actor
+class ApplicationTester extends \Codeception\Actor
 {
     use _generated\ApplicationTesterActions;
 
