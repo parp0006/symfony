@@ -1,0 +1,14 @@
+test:
+    tags:
+        - php8.4
+        - composer
+    script:
+        - composer install --no-interaction --no-progress
+        - composer test
+    artifacts:
+        when: on_failure
+        paths:
+            - tests/_output/
+        exclude:
+            - tests/_output/.gitignore
+        expire_in: 1 week

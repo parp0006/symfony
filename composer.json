@@ -114,7 +114,7 @@
         ],
         "test:phpstan": [
             "php vendor/bin/codecept build",
-            "php vendor/bin/phpstan analyse"
+            "php vendor/bin/phpstan analyse --memory-limit=512M"
         ],
         "test:codeception": [
             "php vendor/bin/codecept clean",
