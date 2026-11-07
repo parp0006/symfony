@@ -4,6 +4,7 @@ test:
         - composer
     script:
         - composer install --no-interaction --no-progress
+        - php bin/console sass:build
         - composer test
     artifacts:
         when: on_failure

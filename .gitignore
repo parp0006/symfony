@@ -36,3 +36,7 @@ phpstan.neon
 /.idea
 /.idea/
 /tests/Support/_generated/
+
+###> symfonycasts/sass-bundle ###
+/public/assets/
+###< symfonycasts/sass-bundle ###
