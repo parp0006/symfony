@@ -6,7 +6,7 @@ $finder = new PhpCsFixer\Finder()
     ->in(__DIR__)
     ->exclude([
         'var',
-        'tests/_support/_generated',
+        'tests/Support/_generated',
     ])
     ->notPath([
         'config/bundles.php',
@@ -25,3 +25,4 @@ return new PhpCsFixer\Config()
     ->setParallelConfig(new ParallelConfig(4, 20))
     ->setCacheFile(__DIR__.'/var/.php-cs-fixer.cache')
     ;
+
