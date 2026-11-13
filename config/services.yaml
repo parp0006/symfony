@@ -21,3 +21,11 @@ services:
 
     # add more service definitions when explicit configuration is needed
     # please note that last definitions always *replace* previous ones
+
+when@test:
+    services:
+        # Codeception (seeAuthentication / dontSeeAuthentication) a besoin de `security.helper`,
+        # que Symfony supprime en test quand rien ne l'utilise
+        Symfony\Bundle\SecurityBundle\Security:
+            alias: security.helper
+            public: true
