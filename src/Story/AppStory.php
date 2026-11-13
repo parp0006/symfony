@@ -2,14 +2,38 @@
 
 namespace App\Story;
 
-use Zenstruck\Foundry\Attribute\AsFixture;
+use App\Factory\UserFactory;
 use Zenstruck\Foundry\Story;
 
-#[AsFixture(name: 'main')]
 final class AppStory extends Story
 {
     public function build(): void
     {
-        // SomeFactory::createOne();
+        UserFactory::createOne([
+            'email' => 'admin@example.com',
+            'firstname' => 'Admin',
+            'lastname' => 'Un',
+            'roles' => ['ROLE_ADMIN'],
+        ]);
+        UserFactory::createOne([
+            'email' => 'admin2@example.com',
+            'firstname' => 'Admin',
+            'lastname' => 'Deux',
+            'roles' => ['ROLE_ADMIN'],
+        ]);
+        UserFactory::createOne([
+            'email' => 'user@example.com',
+            'firstname' => 'Utilisateur',
+            'lastname' => 'Un',
+            'roles' => ['ROLE_USER'],
+        ]);
+        UserFactory::createOne([
+            'email' => 'user2@example.com',
+            'firstname' => 'Utilisateur',
+            'lastname' => 'Deux',
+            'roles' => ['ROLE_USER'],
+        ]);
+
+        UserFactory::createMany(10);
     }
 }
