@@ -1,3 +1,12 @@
-body {
-    background-color: skyblue;
-}
+$primary:   #102332;
+$secondary: #42383d;
+$danger:    #ef4e33;
+$warning:   #fdc451;
+$light:     #ffffff;
+$dark:      #07100b;
+
+// $accent-1: #XXXXXX;
+// $accent-2: #XXXXXX;
+// $accent-3: #XXXXXX;
+
+@import '../../vendor/twbs/bootstrap/scss/bootstrap';
