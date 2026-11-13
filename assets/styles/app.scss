@@ -7,7 +7,7 @@ $warning:   #fdc451;
 $light:     #ffffff;
 $dark:      #07100b;
 
-$accent1: #48514f;
+$accent1: #576362;
 
 @import '../../vendor/twbs/bootstrap/scss/variables';
 @import '../../vendor/twbs/bootstrap/scss/variables-dark';
@@ -64,3 +64,12 @@ $theme-colors-border-subtle-dark: map-merge($theme-colors-border-subtle-dark, ('
 @import '../../vendor/twbs/bootstrap/scss/placeholders';
 @import '../../vendor/twbs/bootstrap/scss/helpers';
 @import '../../vendor/twbs/bootstrap/scss/utilities/api';
+
+li:nth-child(even) {
+    @extend .bg-primary-subtle;
+}
+
+.badge {
+    --bs-badge-font-size: 1rem;
+    --bs-badge-font-weight: normal;
+}
