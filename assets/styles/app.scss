@@ -1,3 +1,5 @@
+@import '../../vendor/twbs/bootstrap/scss/functions';
+
 $primary:   #102332;
 $secondary: #42383d;
 $danger:    #ef4e33;
@@ -5,8 +7,60 @@ $warning:   #fdc451;
 $light:     #ffffff;
 $dark:      #07100b;
 
-// $accent-1: #XXXXXX;
-// $accent-2: #XXXXXX;
-// $accent-3: #XXXXXX;
+$accent1: #48514f;
 
-@import '../../vendor/twbs/bootstrap/scss/bootstrap';
+@import '../../vendor/twbs/bootstrap/scss/variables';
+@import '../../vendor/twbs/bootstrap/scss/variables-dark';
+
+$accent1-text-emphasis:  shade-color($accent1, 60%);
+$accent1-bg-subtle:      tint-color($accent1, 80%);
+$accent1-border-subtle:  tint-color($accent1, 60%);
+
+$theme-colors: map-merge($theme-colors, ('accent1': $accent1));
+
+@import '../../vendor/twbs/bootstrap/scss/maps';
+
+$theme-colors-text:          map-merge($theme-colors-text, ('accent1': $accent1-text-emphasis));
+$theme-colors-bg-subtle:     map-merge($theme-colors-bg-subtle, ('accent1': $accent1-bg-subtle));
+$theme-colors-border-subtle: map-merge($theme-colors-border-subtle, ('accent1': $accent1-border-subtle));
+
+$theme-colors-text-dark:          map-merge($theme-colors-text-dark, ('accent1': tint-color($accent1, 40%)));
+$theme-colors-bg-subtle-dark:     map-merge($theme-colors-bg-subtle-dark, ('accent1': shade-color($accent1, 80%)));
+$theme-colors-border-subtle-dark: map-merge($theme-colors-border-subtle-dark, ('accent1': shade-color($accent1, 40%)));
+
+@import '../../vendor/twbs/bootstrap/scss/mixins';
+@import '../../vendor/twbs/bootstrap/scss/utilities';
+
+@import '../../vendor/twbs/bootstrap/scss/root';
+@import '../../vendor/twbs/bootstrap/scss/reboot';
+@import '../../vendor/twbs/bootstrap/scss/type';
+@import '../../vendor/twbs/bootstrap/scss/images';
+@import '../../vendor/twbs/bootstrap/scss/containers';
+@import '../../vendor/twbs/bootstrap/scss/grid';
+@import '../../vendor/twbs/bootstrap/scss/tables';
+@import '../../vendor/twbs/bootstrap/scss/forms';
+@import '../../vendor/twbs/bootstrap/scss/buttons';
+@import '../../vendor/twbs/bootstrap/scss/transitions';
+@import '../../vendor/twbs/bootstrap/scss/dropdown';
+@import '../../vendor/twbs/bootstrap/scss/button-group';
+@import '../../vendor/twbs/bootstrap/scss/nav';
+@import '../../vendor/twbs/bootstrap/scss/navbar';
+@import '../../vendor/twbs/bootstrap/scss/card';
+@import '../../vendor/twbs/bootstrap/scss/accordion';
+@import '../../vendor/twbs/bootstrap/scss/breadcrumb';
+@import '../../vendor/twbs/bootstrap/scss/pagination';
+@import '../../vendor/twbs/bootstrap/scss/badge';
+@import '../../vendor/twbs/bootstrap/scss/alert';
+@import '../../vendor/twbs/bootstrap/scss/progress';
+@import '../../vendor/twbs/bootstrap/scss/list-group';
+@import '../../vendor/twbs/bootstrap/scss/close';
+@import '../../vendor/twbs/bootstrap/scss/toasts';
+@import '../../vendor/twbs/bootstrap/scss/modal';
+@import '../../vendor/twbs/bootstrap/scss/tooltip';
+@import '../../vendor/twbs/bootstrap/scss/popover';
+@import '../../vendor/twbs/bootstrap/scss/carousel';
+@import '../../vendor/twbs/bootstrap/scss/spinners';
+@import '../../vendor/twbs/bootstrap/scss/offcanvas';
+@import '../../vendor/twbs/bootstrap/scss/placeholders';
+@import '../../vendor/twbs/bootstrap/scss/helpers';
+@import '../../vendor/twbs/bootstrap/scss/utilities/api';
