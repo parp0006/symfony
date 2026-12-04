@@ -147,6 +147,11 @@
         ],
         "post-update-cmd": [
             "@auto-scripts"
+        ],
+
+        "sass": [
+            "composer require symfonycasts/sass-bundle",
+            "php bin/console sass:build"
         ]
     },
     "scripts-descriptions": {
