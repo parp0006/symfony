@@ -27,6 +27,11 @@
             <a class="nav-link" href="{{ path('app_category_index') }}">
                 Catégories
             </a>
+            {% if is_granted('IS_AUTHENTICATED') %}
+                <a class="nav-link" href="{{ path('app_advertisement_new') }}">
+                    Créer une annonce
+                </a>
+            {% endif %}
         </div>
 
         <form class="d-flex" role="search" action="{{ path('app_advertisement') }}" method="get">
@@ -42,13 +47,17 @@
                 <i class="bi bi-search"></i>
             </button>
         </form>
+
         <div class="d-flex gap-2 ms-3">
-            <a class="btn btn-outline-primary" href="{{ path('app_login') }}">
-                <i class="bi bi-box-arrow-in-right"></i> Connexion
-            </a>
-            <a class="btn btn-outline-secondary" href="{{ path('app_logout') }}">
-                <i class="bi bi-box-arrow-right"></i> Déconnexion
-            </a>
+            {% if is_granted('IS_AUTHENTICATED') %}
+                <a class="btn btn-outline-secondary" href="{{ path('app_logout') }}">
+                    <i class="bi bi-box-arrow-right"></i> Déconnexion
+                </a>
+            {% else %}
+                <a class="btn btn-outline-primary" href="{{ path('app_login') }}">
+                    <i class="bi bi-box-arrow-in-right"></i> Connexion
+                </a>
+            {% endif %}
         </div>
     </div>
 </nav>

@@ -44,4 +44,33 @@ final class AuthenticationCest
         $I->see('Identifiants invalides.');
         $I->dontSeeAuthentication();
     }
+
+    public function navbarShowsLoginWhenLoggedOut(ApplicationTester $I): void
+    {
+        $I->amOnPage('/');
+
+        $I->seeLink('Connexion', '/login');
+        $I->dontSeeLink('Déconnexion');
+        $I->dontSeeLink('Créer une annonce');
+    }
+
+    public function navbarShowsLogoutWhenLoggedIn(ApplicationTester $I): void
+    {
+        $I->amLoggedInAs(UserFactory::createOne());
+
+        $I->amOnPage('/');
+
+        $I->seeLink('Déconnexion', '/logout');
+        $I->seeLink('Créer une annonce', '/advertisement/new');
+        $I->dontSeeLink('Connexion');
+    }
+
+    public function testCreateAdvertisementFailsWhenLoggedOut(ApplicationTester $I): void
+    {
+        $I->amOnPage('/advertisement/new');
+
+        $I->seeCurrentUrlEquals('/login');
+        $I->dontSeeAuthentication();
+        $I->dontSeeElement('form[name="advertisement"]');
+    }
 }
