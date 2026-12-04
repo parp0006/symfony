@@ -30,31 +30,24 @@ Clonez le dépôt Git sur votre machine :
 ```bash
 git clone <https://iut-info.univ-reims.fr/gitlab/parp0006/symfony-for-sale.git>
 cd <symfony-for-sale>
+```
 
 'email' => 'admin@example.com',
-'roles' => ['ROLE_ADMIN'],
-'password' => password_hash('test', PASSWORD_DEFAULT),
-'firstName' => 'Admin',
-'lastName' => 'A1',
+'firstname' => 'Admin',
+'lastname' => 'Un',
+'roles' => ['ROLE_ADMIN']
 
 'email' => 'admin2@example.com',
-'roles' => ['ROLE_ADMIN'],
-'password' => password_hash('test', PASSWORD_DEFAULT),
-'firstName' => 'Admin2',
-'lastName' => 'A2',
+'firstname' => 'Admin',
+'lastname' => 'Deux',
+'roles' => ['ROLE_ADMIN']
 
 'email' => 'user@example.com',
-'roles' => ['ROLE_USER'],
-'password' => password_hash('test', PASSWORD_DEFAULT),
-'firstName' => 'User',
-'lastName' => 'U1',
+'firstname' => 'Utilisateur',
+'lastname' => 'Un',
+'roles' => ['ROLE_USER']
 
 'email' => 'user2@example.com',
-'roles' => ['ROLE_USER'],
-'password' => password_hash('test', PASSWORD_DEFAULT),
-'firstName' => 'User2',
-'lastName' => 'U2',
-
-'roles' => ['ROLE_USER'],
-'password' => password_hash('test', PASSWORD_DEFAULT)
-
+'firstname' => 'Utilisateur',
+'lastname' => 'Deux',
+'roles' => ['ROLE_USER']
