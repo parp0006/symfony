@@ -2,6 +2,7 @@
 
 namespace App\Tests\Application;
 
+use App\Factory\UserFactory;
 use App\Tests\Support\ApplicationTester;
 use Codeception\Example;
 
@@ -21,6 +22,17 @@ class AvailabilityCest
     }
 
     /**
+     * @group available
+     */
+    public function userAdvertisementsPageIsAvailable(ApplicationTester $I): void
+    {
+        $user = UserFactory::createOne();
+
+        $I->amOnPage('/user/'.$user->getId().'/advertisements');
+        $I->seeResponseCodeIsSuccessful();
+    }
+
+    /**
      * @return array<int, array{url: string}>
      */
     protected function pageProvider(): array
@@ -30,6 +42,8 @@ class AvailabilityCest
             ['url' => '/advertisement'],
             ['url' => '/advertisement/new'],
             ['url' => '/category'],
+            ['url' => '/login'],
+            ['url' => '/logout'],
         ];
     }
 }

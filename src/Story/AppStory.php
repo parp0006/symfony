@@ -21,12 +21,12 @@ final class AppStory extends Story
             'lastname' => 'Deux',
             'roles' => ['ROLE_ADMIN'],
         ]);
-        UserFactory::createOne([
+        $this->addState('user', UserFactory::createOne([
             'email' => 'user@example.com',
             'firstname' => 'Utilisateur',
             'lastname' => 'Un',
             'roles' => ['ROLE_USER'],
-        ]);
+        ]));
         UserFactory::createOne([
             'email' => 'user2@example.com',
             'firstname' => 'Utilisateur',
@@ -34,6 +34,6 @@ final class AppStory extends Story
             'roles' => ['ROLE_USER'],
         ]);
 
-        UserFactory::createMany(10);
+        $this->addToPool('users', UserFactory::createMany(10));
     }
 }

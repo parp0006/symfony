@@ -4,6 +4,7 @@ namespace App\Repository;
 
 use App\Entity\Advertisement;
 use App\Entity\Category;
+use App\Entity\User;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\ORM\Query;
 use Doctrine\Persistence\ManagerRegistry;
@@ -57,12 +58,31 @@ class AdvertisementRepository extends ServiceEntityRepository
         return $query;
     }
 
-    public function findOneWithCategory(int $id): ?Advertisement
+    /**
+     * @return Query<int, Advertisement>
+     */
+    public function queryByOwnerOrderedByDateWithCategory(User $owner): Query
+    {
+        /** @var Query<int, Advertisement> $query */
+        $query = $this->createQueryBuilder('a')
+            ->leftJoin('a.category', 'c')
+            ->addSelect('c')
+            ->where('a.owner = :owner')
+            ->setParameter('owner', $owner)
+            ->orderBy('a.createdAt', 'DESC')
+            ->getQuery();
+
+        return $query;
+    }
+
+    public function findOneWithCategoryAndOwner(int $id): ?Advertisement
     {
         /** @var Advertisement|null $advertisement */
         $advertisement = $this->createQueryBuilder('a')
             ->leftJoin('a.category', 'c')
             ->addSelect('c')
+            ->leftJoin('a.owner', 'o')
+            ->addSelect('o')
             ->where('a.id = :id')
             ->setParameter('id', $id)
             ->getQuery()

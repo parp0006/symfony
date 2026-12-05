@@ -5,6 +5,7 @@ namespace App\Controller;
 use App\Entity\Advertisement;
 use App\Form\AdvertisementType;
 use App\Repository\AdvertisementRepository;
+use App\Security\Voter\AdvertisementVoter;
 use Doctrine\ORM\EntityManagerInterface;
 use Knp\Component\Pager\PaginatorInterface;
 use Symfony\Bridge\Doctrine\Attribute\MapEntity;
@@ -44,7 +45,7 @@ final class AdvertisementController extends AbstractController
         methods: ['GET'],
     )]
     public function show(
-        #[MapEntity(expr: 'repository.findOneWithCategory(id)')]
+        #[MapEntity(expr: 'repository.findOneWithCategoryAndOwner(id)')]
         Advertisement $advertisement,
     ): Response {
         return $this->render('advertisement/show.html.twig', [
@@ -80,9 +81,10 @@ final class AdvertisementController extends AbstractController
         name: 'app_advertisement_edit',
         methods: ['GET', 'POST'],
     )]
+    #[IsGranted(AdvertisementVoter::EDIT, 'advertisement')]
     public function edit(
         Request $request,
-        #[MapEntity(expr: 'repository.findOneWithCategory(id)')]
+        #[MapEntity(expr: 'repository.findOneWithCategoryAndOwner(id)')]
         Advertisement $advertisement,
         EntityManagerInterface $entityManager,
     ): Response {
@@ -108,6 +110,7 @@ final class AdvertisementController extends AbstractController
         name: 'app_advertisement_delete',
         methods: ['POST'],
     )]
+    #[IsGranted(AdvertisementVoter::DELETE, 'advertisement')]
     public function delete(
         Request $request,
         #[MapEntity] Advertisement $advertisement,

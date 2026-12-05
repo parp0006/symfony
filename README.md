@@ -51,3 +51,7 @@ cd <symfony-for-sale>
 'firstname' => 'Utilisateur',
 'lastname' => 'Deux',
 'roles' => ['ROLE_USER']
+
+Le mot de passe de tous les utilisateurs factices est `test`.
+Les 500 annonces factices sont réparties entre les 10 utilisateurs aléatoires
+et `user@example.com` possède 20 annonces.
